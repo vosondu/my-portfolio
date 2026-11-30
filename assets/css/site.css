@@ -1464,3 +1464,6 @@ video:-webkit-full-screen {
   object-fit: contain;
   background: #000;
 }
+/* 404 page */
+.not-found { min-height: 50vh; }
+.not-found-links { list-style: none; padding: 0; margin-top: 2rem; display: flex; flex-wrap: wrap; gap: 1.5rem; }
