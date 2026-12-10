@@ -1,0 +1,99 @@
+title: Daughter of Ellen
+subtitle: Non-profit · Logo redesign and identity rollout
+card:
+  image: /images/DoE/tote-bag.webp
+  alt: Daughter of Ellen tote bag with the dœ mark
+  tags: Non-profit · Logo Redesign · Motion
+seo:
+  title: 'Daughter of Ellen: Logo Redesign and Identity'
+  description: 'Logo redesign and identity rollout for Daughter of Ellen, an African-led neurodiversity and inclusion organisation: the dœ mark, brand guidelines, social carousels and motion graphics.'
+hero:
+- image: /images/DoE/tote-bag.webp
+  alt: Daughter of Ellen tote bag with the dœ mark
+details:
+- label: Client
+  value: Daughter of Ellen
+- label: Scope
+  value: Logo redesign, brand guidelines, social media design, motion graphics
+- label: Sector
+  value: Non-profit, neurodiversity and inclusion
+sections:
+- type: text
+  body: |
+    <p>Daughter of Ellen (DoE) is an African-led organisation working on neurodiversity, disability inclusion and accessibility. I’m their in-house designer, and in November 2026 they asked me to redesign the logo.</p>
+    <p>The old mark didn’t carry the weight of what DoE stands for, and it fell apart at the small sizes a growing brand lives in: profile pictures, favicons, stamps.</p>
+    <p>Looking at peer organisations, most leaned on puzzle pieces or named the condition outright. None of them showed what DoE actually works for:</p>
+    <blockquote><p>Every neurodivergent child deserves to be seen, understood and supported early, with dignity, not charity.</p></blockquote>
+- type: media
+  items:
+  - image: /images/DoE/logo-horizontal.webp
+    alt: Daughter of Ellen horizontal logo in Deep Ocean on warm white
+  - image: /images/DoE/logomark.webp
+    alt: The dœ logomark in white on Deep Ocean
+- type: text
+  body: |
+    <p>So the mark is a lowercase dœ, with the o and e sharing one stroke so they can’t be pulled apart. Different people, held in one system. Where the two letters lock, the shape quietly recalls the infinity symbol many in the neurodivergent community use. It’s there if you look for it, never announced.</p>
+    <p>An earlier version raised the e above the o. It looked sharper, but it could be read as “deo”. For a brand whose tagline is <em>Designed to Include</em>, a logo people have to work to read was the wrong call, so the letters came back to the same line.</p>
+    <p>The same thinking runs through the type. Atkinson Hyperlegible stays as the reading face because it was built for readers with low vision, and that matters more here than style. Headlines are set in Neue Kabel, the typeface the mark is drawn from, so the logo and the headlines speak with one voice.</p>
+- type: colours
+  label: Daughter of Ellen core palette
+  colours:
+  - name: Deep Ocean
+    hex: '#163F50'
+  - name: Ocean Mist
+    hex: '#78969E'
+  - name: Heritage Copper
+    hex: '#B87855'
+  - name: Pale Mineral
+    hex: '#DEE5E4'
+  - name: Warm White
+    hex: '#F4F1EB'
+- type: text
+  body: |
+    <p>Deep Ocean carries the brand. Heritage Copper is kept for its big moments, so it still means something when it shows up.</p>
+- type: media
+  items:
+  - image: /images/DoE/sweatshirt.webp
+    alt: Daughter of Ellen sweatshirt with the dœ mark
+- type: media
+  items:
+  - image: /images/DoE/keychain.webp
+    alt: Daughter of Ellen keychain
+  - image: /images/DoE/water-bottles.webp
+    alt: Daughter of Ellen water bottles in Deep Ocean, Heritage Copper and warm white
+- type: media
+  items:
+  - image: /images/DoE/instagram-profile.webp
+    alt: Daughter of Ellen Instagram profile with the new identity
+- type: text
+  body: |
+    <p>The identity went live with DoE’s new Instagram page. The direction there was a human feel over text-heavy posts: warm photography, plain-language headlines, one idea per slide. The audience is mostly parents and teachers, and the posts are written to be understood on a first read.</p>
+- type: media
+  items:
+  - image: /images/DoE/carousel-misread.webp
+    alt: 'Carousel cover: Your child is not being difficult. They are being misread.'
+  - image: /images/DoE/carousel-adhd.webp
+    alt: 'Carousel cover: You were the child with the lost homework and the brilliant ideas.'
+  - image: /images/DoE/carousel-sensory.webp
+    alt: 'Carousel cover: Your child covers their ears when the generator starts.'
+- type: media
+  items:
+  - image: /images/DoE/carousel-adhd-2.webp
+    alt: 'Carousel slide: That may not be laziness. It may be ADHD.'
+  - image: /images/DoE/carousel-sensory-2.webp
+    alt: 'Carousel slide: One is turning the world down. The other is turning it up.'
+  - image: /images/DoE/carousel-phone.webp
+    alt: 'Carousel cover: You carry a free assistant everywhere.'
+- type: text
+  body: |
+    <p>Two motion pieces in the new identity: a short guide for parents on what to say instead of “calm down”, and a call for volunteers for International Volunteer Day.</p>
+- type: media
+  items:
+  - video: /images/DoE/vids/calm-a-child.mp4
+    image: /images/DoE/vids/calm-a-child-poster.webp
+    alt: Animated video for parents on what to say instead of “calm down”
+    playback: controls
+  - video: /images/DoE/vids/call-for-volunteers.mp4
+    image: /images/DoE/vids/call-for-volunteers-poster.webp
+    alt: Animated call for volunteers for International Volunteer Day
+    playback: controls

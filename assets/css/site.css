@@ -56,13 +56,18 @@ a {
 .text-link {
 	color: var(--white);
 	text-decoration: none;
-	border-bottom: 1px solid var(--grey-light);
-	transition: border-color 200ms ease;
+	padding-bottom: 1px;
+	/* Two hairlines: the resting grey one, and a white one that draws in on hover */
+	background-image: linear-gradient(var(--white), var(--white)), linear-gradient(var(--grey-light), var(--grey-light));
+	background-size: 0% 1px, 100% 1px;
+	background-position: 0 100%, 0 100%;
+	background-repeat: no-repeat;
+	transition: background-size 450ms var(--ease);
 }
 
 .text-link:hover,
 .text-link:focus-visible {
-	border-color: var(--grey-mid);
+	background-size: 100% 1px, 100% 1px;
 	outline: none;
 }
 
@@ -1467,3 +1472,44 @@ video:-webkit-full-screen {
 /* 404 page */
 .not-found { min-height: 50vh; }
 .not-found-links { list-style: none; padding: 0; margin-top: 2rem; display: flex; flex-wrap: wrap; gap: 1.5rem; }
+
+/* ---------- quiet motion ----------
+   Content settles in once as it reaches the reader, and pages cross-fade.
+   Only runs when JS has set html.motion, so nothing hides if scripts fail. */
+html.motion .reveal {
+	opacity: 0;
+	transform: translateY(16px);
+	transition: opacity 900ms var(--ease), transform 1100ms var(--ease);
+	transition-delay: var(--d, 0ms);
+}
+
+html.motion .reveal.is-in {
+	opacity: 1;
+	transform: none;
+}
+
+@view-transition {
+	navigation: auto;
+}
+
+::view-transition-old(root),
+::view-transition-new(root) {
+	animation-duration: 280ms;
+	animation-timing-function: ease;
+}
+
+@media (prefers-reduced-motion: reduce) {
+	html.motion .reveal {
+		opacity: 1;
+		transform: none;
+		transition: none;
+	}
+
+	.text-link {
+		transition: none;
+	}
+
+	@view-transition {
+		navigation: none;
+	}
+}

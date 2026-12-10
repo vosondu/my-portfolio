@@ -4,6 +4,8 @@ projects:
   - type: single
     project: content/case-studies/financial-faith.yml
   - type: single
+    project: content/case-studies/daughter-of-ellen.yml
+  - type: single
     project: content/case-studies/boa-zerah.yml
   - type: single
     project: content/case-studies/addide-rebrand.yml

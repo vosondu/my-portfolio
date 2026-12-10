@@ -46,3 +46,36 @@
     });
   });
 })();
+
+(function () {
+  if (!('IntersectionObserver' in window)) return;
+  if (window.matchMedia('(prefers-reduced-motion: reduce)').matches) return;
+
+  // Page intro lines settle in on load, one after another
+  const intro = document.querySelectorAll('.page-intro > *, .cs-hero');
+  // Case study and page content settles in once, as it scrolls into view
+  const blocks = document.querySelectorAll('.cs-meta, .cs-text, .cs-media, .cs-quote, .cs-next, main > section:not(.page-intro)');
+  if (!intro.length && !blocks.length) return;
+
+  document.documentElement.classList.add('motion');
+
+  intro.forEach((el, i) => {
+    el.classList.add('reveal');
+    el.style.setProperty('--d', i * 120 + 'ms');
+  });
+  requestAnimationFrame(() => requestAnimationFrame(() => intro.forEach((el) => el.classList.add('is-in'))));
+
+  const io = new IntersectionObserver((entries) => {
+    entries.forEach((entry) => {
+      if (!entry.isIntersecting) return;
+      entry.target.classList.add('is-in');
+      io.unobserve(entry.target);
+    });
+  }, { rootMargin: '0px 0px -8% 0px', threshold: 0.05 });
+
+  blocks.forEach((el) => {
+    if (el.querySelector('.project-card, .package-card') || el.classList.contains('reveal')) return;
+    el.classList.add('reveal');
+    io.observe(el);
+  });
+})();
