@@ -1629,3 +1629,11 @@ html.motion .project-card.in-view .project-img {
 		navigation: none;
 	}
 }
+
+/* If scripts never run, cards stay visible */
+html:not(.motion) .project-card,
+html:not(.motion) .package-card {
+	opacity: 1;
+	transform: none;
+	pointer-events: auto;
+}
