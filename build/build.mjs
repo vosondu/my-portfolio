@@ -394,7 +394,7 @@ function card(c, first) {
 	const img = c.card && c.card.image ? c.card : (c.hero && c.hero[0]) || {};
 	const load = first ? ' fetchpriority="high"' : ' loading="lazy"';
 	return `<a class="project-card" href="/${c.slug}">
-	<div class="project-img">
+	<div class="project-img"${c.card && c.card.video ? ` data-video="${escAttr(url(c.card.video))}"` : ''}>
 		<img src="${url(img.image || '')}" alt="${escAttr(img.alt || c.title)}"${load} />
 	</div>
 	<div class="project-caption">

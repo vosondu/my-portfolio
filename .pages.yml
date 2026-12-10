@@ -85,6 +85,12 @@ content:
           - name: alt
             label: Card image description
             type: string
+          - name: video
+            label: Hover loop (optional)
+            description: A short silent MP4 (about 6 seconds, under 1 MB) that plays when someone hovers the card on desktop.
+            type: file
+            options:
+              path: images/hover
           - name: tags
             label: Tags under the name
             description: e.g. "Brand Identity · Luxury Real Estate"

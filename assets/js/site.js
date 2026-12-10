@@ -1,29 +1,164 @@
 (function () {
-  const cards = document.querySelectorAll('.project-card, .package-card');
-  if (cards.length && 'IntersectionObserver' in window) {
-    const mediaQuery = window.matchMedia('(max-width: 768px)');
-    const rootMargin = mediaQuery.matches ? '0px 0px -15% 0px' : '0px 0px -20% 0px';
+  // Quiet craft: everything here is progressive. Without JS, or with
+  // reduced motion on, the page simply shows as it is.
+  const reduce = window.matchMedia('(prefers-reduced-motion: reduce)').matches;
+  const finePointer = window.matchMedia('(hover: hover) and (pointer: fine)').matches;
+  const root = document.documentElement;
 
-    const observer = new IntersectionObserver((entries) => {
-      entries.forEach((entry) => {
-        const el = entry.target;
-
-        if (entry.isIntersecting) {
-          el.classList.add('in-view');
-          el.classList.remove('out-view');
-        } else if (entry.intersectionRatio <= 0.1) {
-          el.classList.remove('in-view');
-          el.classList.add('out-view');
-        }
-      });
-    }, {
-      root: null,
-      rootMargin,
-      threshold: [0, 0.1]
-    });
-
-    cards.forEach((card) => observer.observe(card));
+  if (reduce || !('IntersectionObserver' in window)) {
+    document.querySelectorAll('.project-card, .package-card').forEach((c) => c.classList.add('in-view'));
+    return;
   }
+  root.classList.add('motion');
+
+  const io = new IntersectionObserver((entries) => {
+    entries.forEach((entry) => {
+      if (!entry.isIntersecting) return;
+      entry.target.classList.add('is-in', 'in-view');
+      io.unobserve(entry.target);
+    });
+  }, { rootMargin: '0px 0px -10% 0px', threshold: 0.05 });
+
+  // 1. Headings rise line by line from behind a mask
+  function splitLines(el) {
+    if (el.dataset.split) return;
+    const onlyText = [...el.childNodes].every((n) => n.nodeType === 3 || (n.nodeType === 1 && n.tagName === 'BR'));
+    if (!onlyText || !el.textContent.trim()) return false;
+    el.dataset.split = el.innerHTML;
+    const words = el.textContent.trim().split(/\s+/);
+    el.innerHTML = words.map((w) => `<span class="w">${w}</span>`).join(' ');
+    const lines = [];
+    let top = null;
+    el.querySelectorAll('.w').forEach((w) => {
+      if (w.offsetTop !== top) { lines.push([]); top = w.offsetTop; }
+      lines[lines.length - 1].push(w.textContent);
+    });
+    el.setAttribute('aria-label', words.join(' '));
+    el.innerHTML = lines.map((l, i) => `<span class="line" aria-hidden="true"><span class="line-in" style="--i:${i}">${l.join(' ')}</span></span>`).join('');
+    el.classList.add('split');
+    return true;
+  }
+  const splitTargets = document.querySelectorAll('.page-intro h1, .page-intro > p, .site-footer .cta .white');
+  const runSplit = () => splitTargets.forEach((el) => {
+    if (splitLines(el)) io.observe(el);
+  });
+  (document.fonts && document.fonts.ready ? document.fonts.ready : Promise.resolve()).then(runSplit);
+  let rw;
+  window.addEventListener('resize', () => {
+    clearTimeout(rw);
+    rw = setTimeout(() => splitTargets.forEach((el) => {
+      if (!el.dataset.split) return;
+      const done = el.classList.contains('is-in');
+      el.innerHTML = el.dataset.split; delete el.dataset.split;
+      splitLines(el);
+      if (done) el.classList.add('is-in');
+    }), 200);
+  });
+
+  // 2. Blocks settle in once
+  document.querySelectorAll('.cs-meta, .cs-text, .cs-quote, .cs-next, main > section:not(.page-intro)').forEach((el) => {
+    if (el.querySelector('.project-card, .package-card, .cs-media')) return;
+    el.classList.add('reveal');
+    io.observe(el);
+  });
+
+  // 3. Images wipe up into view and settle from a slight scale
+  const media = document.querySelectorAll('.cs-hero > img, .cs-hero > video, .cs-media.cs-one > img, .cs-media.cs-one > video, .cs-media.cs-one > .logo-cell, .cs-row > *, .cs-split > *, .swatches');
+  // A fully clipped element never counts as visible to IntersectionObserver,
+  // so we watch each image's (unclipped) parent and reveal its children.
+  const wipeGroups = new Map();
+  const wio = new IntersectionObserver((entries) => {
+    entries.forEach((entry) => {
+      if (!entry.isIntersecting) return;
+      (wipeGroups.get(entry.target) || []).forEach((el) => el.classList.add('is-in'));
+      wio.unobserve(entry.target);
+    });
+  }, { rootMargin: '0px 0px -10% 0px', threshold: 0.01 });
+  const addWipe = (el) => {
+    const parent = el.parentElement;
+    const group = wipeGroups.get(parent) || [];
+    el.style.setProperty('--d', group.length * 110 + 'ms');
+    el.classList.add('wipe');
+    group.push(el);
+    if (!wipeGroups.has(parent)) { wipeGroups.set(parent, group); wio.observe(parent); }
+  };
+  media.forEach(addWipe);
+
+  // 4. Cards settle once, image wiping in with them
+  document.querySelectorAll('.project-card, .package-card').forEach((c) => io.observe(c));
+
+  // 5. Slow parallax on single full-width images
+  const px = [];
+  document.querySelectorAll('.cs-media.cs-one > img').forEach((img) => {
+    const wrap = document.createElement('div');
+    wrap.className = 'px';
+    wrap.style.setProperty('--ar', img.style.getPropertyValue('--ar'));
+    const group = wipeGroups.get(img.parentElement) || [];
+    group.splice(group.indexOf(img), 1, wrap);
+    img.classList.remove('wipe');
+    img.parentNode.insertBefore(wrap, img); wrap.appendChild(img);
+    wrap.classList.add('wipe');
+    px.push({ wrap, img });
+  });
+  if (px.length) {
+    let ticking = false;
+    const update = () => {
+      const vh = window.innerHeight;
+      px.forEach(({ wrap, img }) => {
+        const r = wrap.getBoundingClientRect();
+        if (r.bottom < 0 || r.top > vh) return;
+        const p = (r.top + r.height / 2 - vh / 2) / (vh / 2 + r.height / 2); // -1..1
+        img.style.transform = `translate3d(0, ${(p * -4).toFixed(2)}%, 0) scale(1.1)`;
+      });
+      ticking = false;
+    };
+    window.addEventListener('scroll', () => { if (!ticking) { ticking = true; requestAnimationFrame(update); } }, { passive: true });
+    update();
+  }
+
+  if (!finePointer) return;
+
+  // 6. Cards play a short loop on hover (loaded only on first hover)
+  document.querySelectorAll('.project-img[data-video]').forEach((box) => {
+    let v;
+    box.addEventListener('pointerenter', () => {
+      if (!v) {
+        v = document.createElement('video');
+        v.muted = true; v.loop = true; v.playsInline = true; v.preload = 'auto';
+        v.setAttribute('aria-hidden', 'true');
+        v.src = box.dataset.video;
+        v.className = 'card-loop';
+        v.addEventListener('playing', () => box.classList.add('is-playing'));
+        box.appendChild(v);
+      }
+      v.play().catch(() => {});
+    });
+    box.addEventListener('pointerleave', () => {
+      box.classList.remove('is-playing');
+      if (v) setTimeout(() => { if (!box.matches(':hover')) v.pause(); }, 500);
+    });
+  });
+
+  // 7. A small "View" disc follows the pointer over projects
+  const disc = document.createElement('div');
+  disc.className = 'view-disc';
+  disc.setAttribute('aria-hidden', 'true');
+  disc.innerHTML = '<span>View</span>';
+  document.body.appendChild(disc);
+  let x = 0, y = 0, cx = 0, cy = 0, raf = null;
+  const loop = () => {
+    cx += (x - cx) * 0.18; cy += (y - cy) * 0.18;
+    disc.style.transform = `translate3d(${cx}px, ${cy}px, 0)`;
+    raf = Math.abs(x - cx) + Math.abs(y - cy) > 0.3 ? requestAnimationFrame(loop) : null;
+  };
+  window.addEventListener('pointermove', (e) => {
+    x = e.clientX; y = e.clientY;
+    if (!raf) raf = requestAnimationFrame(loop);
+  }, { passive: true });
+  document.querySelectorAll('.project-card').forEach((c) => {
+    c.addEventListener('pointerenter', (e) => { if (!disc.classList.contains('on')) { cx = x = e.clientX; cy = y = e.clientY; } disc.classList.add('on'); });
+    c.addEventListener('pointerleave', () => disc.classList.remove('on'));
+  });
 })();
 
 (function () {
@@ -44,38 +179,5 @@
       const direction = button.dataset.direction === 'next' ? 1 : -1;
       testimonialTrack.scrollBy({ left: direction * cardWidth, behavior: 'smooth' });
     });
-  });
-})();
-
-(function () {
-  if (!('IntersectionObserver' in window)) return;
-  if (window.matchMedia('(prefers-reduced-motion: reduce)').matches) return;
-
-  // Page intro lines settle in on load, one after another
-  const intro = document.querySelectorAll('.page-intro > *, .cs-hero');
-  // Case study and page content settles in once, as it scrolls into view
-  const blocks = document.querySelectorAll('.cs-meta, .cs-text, .cs-media, .cs-quote, .cs-next, main > section:not(.page-intro)');
-  if (!intro.length && !blocks.length) return;
-
-  document.documentElement.classList.add('motion');
-
-  intro.forEach((el, i) => {
-    el.classList.add('reveal');
-    el.style.setProperty('--d', i * 120 + 'ms');
-  });
-  requestAnimationFrame(() => requestAnimationFrame(() => intro.forEach((el) => el.classList.add('is-in'))));
-
-  const io = new IntersectionObserver((entries) => {
-    entries.forEach((entry) => {
-      if (!entry.isIntersecting) return;
-      entry.target.classList.add('is-in');
-      io.unobserve(entry.target);
-    });
-  }, { rootMargin: '0px 0px -8% 0px', threshold: 0.05 });
-
-  blocks.forEach((el) => {
-    if (el.querySelector('.project-card, .package-card') || el.classList.contains('reveal')) return;
-    el.classList.add('reveal');
-    io.observe(el);
   });
 })();
