@@ -10,6 +10,9 @@ seo:
 hero:
 - image: /images/DoE/tote-bag.webp
   alt: Daughter of Ellen tote bag with the dœ mark
+live:
+  label: Instagram
+  url: https://www.instagram.com/thedaughterofellenorg/
 details:
 - label: Client
   value: Daughter of Ellen
@@ -64,7 +67,9 @@ sections:
 - type: media
   items:
   - image: /images/DoE/instagram-profile.webp
-    alt: Daughter of Ellen Instagram profile with the new identity
+    alt: Daughter of Ellen Instagram profile with the dœ mark and new bio
+  - image: /images/DoE/instagram-feed.webp
+    alt: The dœ mark in the Instagram feed, on a TANAA 1.0 call for speakers
 - type: text
   body: |
     <p>The identity went live with DoE’s new Instagram page. The direction there was a human feel over text-heavy posts: warm photography, plain-language headlines, one idea per slide. The audience is mostly parents and teachers, and the posts are written to be understood on a first read.</p>

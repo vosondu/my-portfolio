@@ -276,7 +276,10 @@ async function buildCase(c) {
 		mediaBlock(c.hero, { cls: 'cs-hero', hero: true }) + '\n',
 	];
 	if (c.details && c.details.length) {
-		parts.push(`\t\t<section class="cs-meta" aria-label="Project details">\n${c.details.map((d) => `\t\t\t<div><p class="muted">${esc(d.label)}</p><p>${esc(d.value)}</p></div>`).join('\n')}\n\t\t</section>\n`);
+		const live = c.live && /^https?:\/\//.test(c.live.url || '')
+			? `\n\t\t\t<div><p class="muted">See it live</p><p><a href="${escAttr(c.live.url)}" class="text-link" target="_blank" rel="noopener">${esc(c.live.label || 'Visit')}<span class="live-arrow" aria-hidden="true"> ↗</span></a></p></div>`
+			: '';
+		parts.push(`\t\t<section class="cs-meta" aria-label="Project details">\n${c.details.map((d) => `\t\t\t<div><p class="muted">${esc(d.label)}</p><p>${esc(d.value)}</p></div>`).join('\n')}${live}\n\t\t</section>\n`);
 	}
 	for (const b of c.sections || []) { const h = section(b); if (h) parts.push(h); }
 	parts.push(`\n\t\t<nav class="cs-next" aria-label="More work">\n\t\t\t<a href="/#work">All work</a>${next && next !== c ? `\n\t\t\t<a href="/${next.slug}"><span class="next-label">Next project</span>${esc(cardName(next))}</a>` : ''}\n\t\t</nav>\n\n\t</main>`);

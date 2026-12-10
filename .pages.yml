@@ -156,6 +156,16 @@ content:
           label: Shape override (advanced)
           description: Leave empty. The shape is read from the file. Only fill this to force a crop, as width divided by height (e.g. 1.5).
           type: number
+      - name: live
+        label: Where the brand lives (shown as a link under the project details)
+        type: object
+        fields:
+          - name: label
+            label: Link text (e.g. Instagram, Website, App Store)
+            type: string
+          - name: url
+            label: Full link (https://...)
+            type: string
       - name: details
         label: Project details (Client, Scope, Year...)
         type: object
