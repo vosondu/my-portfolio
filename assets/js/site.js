@@ -70,17 +70,53 @@
   const wio = new IntersectionObserver((entries) => {
     entries.forEach((entry) => {
       if (!entry.isIntersecting) return;
-      (wipeGroups.get(entry.target) || []).forEach((el) => el.classList.add('is-in'));
+      (wipeGroups.get(entry.target) || []).forEach((el) => whenReady(el).then(() => el.classList.add('is-in')));
       wio.unobserve(entry.target);
     });
   }, { rootMargin: '0px 0px -10% 0px', threshold: 0.01 });
+
+  // Only wipe once the picture has actually arrived, otherwise the wipe plays
+  // over an empty panel and the image pops in afterwards. Gives up after 12s.
+  function whenReady(el) {
+    const img = el.tagName === 'IMG' ? el : el.querySelector('img');
+    const vid = el.tagName === 'VIDEO' ? el : el.querySelector('video');
+    let wait;
+    if (img) {
+      img.loading = 'eager';
+      wait = img.complete && img.naturalWidth ? img.decode().catch(() => {}) : new Promise((res) => {
+        img.addEventListener('load', () => img.decode().catch(() => {}).then(res), { once: true });
+        img.addEventListener('error', res, { once: true });
+      });
+    } else if (vid) {
+      const poster = vid.getAttribute('poster');
+      wait = vid.readyState >= 2 ? Promise.resolve() : new Promise((res) => {
+        vid.addEventListener('loadeddata', res, { once: true });
+        if (poster) { const p = new Image(); p.onload = p.onerror = res; p.src = poster; }
+      });
+    } else {
+      wait = Promise.resolve();
+    }
+    return Promise.race([wait, new Promise((res) => setTimeout(res, 12000))]);
+  }
+
+  // Start downloading images well before they reach the screen
+  const pre = new IntersectionObserver((entries) => {
+    entries.forEach((entry) => {
+      if (!entry.isIntersecting) return;
+      entry.target.querySelectorAll('img[loading="lazy"]').forEach((img) => { img.loading = 'eager'; });
+      entry.target.querySelectorAll('video[preload="metadata"]').forEach((v) => {
+        const p = v.getAttribute('poster'); if (p) (new Image()).src = p;
+      });
+      pre.unobserve(entry.target);
+    });
+  }, { rootMargin: '0px 0px 150% 0px' });
   const addWipe = (el) => {
     const parent = el.parentElement;
     const group = wipeGroups.get(parent) || [];
     el.style.setProperty('--d', group.length * 110 + 'ms');
     el.classList.add('wipe');
     group.push(el);
-    if (!wipeGroups.has(parent)) { wipeGroups.set(parent, group); wio.observe(parent); }
+    if (!wipeGroups.has(parent)) { wipeGroups.set(parent, group); wio.observe(parent); pre.observe(parent); }
   };
   media.forEach(addWipe);
 

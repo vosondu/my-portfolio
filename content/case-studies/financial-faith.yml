@@ -3,7 +3,7 @@ subtitle: Brand Identity · Financial Coaching
 hidden: false
 card:
   video: /images/hover/financial-faith.mp4
-  image: /images/uploads/ig-story.jpg
+  image: /images/uploads/ig-story.webp
   alt: Financial Faith Instagram story screen on a phone against a warm umber
     background
   tags: Brand Identity · Financial Coaching
@@ -36,9 +36,9 @@ sections:
     body: <p></p>
   - type: media
     items:
-      - image: /images/uploads/bus-stop.jpg
+      - image: /images/uploads/bus-stop.webp
         playback: controls
-      - image: /images/uploads/linkedin-profile.jpg
+      - image: /images/uploads/linkedin-profile.webp
         playback: controls
     layout: row
   - type: media
@@ -79,7 +79,7 @@ sections:
     layout: row
   - type: media
     items:
-      - image: /images/uploads/ig-story.jpg
+      - image: /images/uploads/ig-story.webp
         playback: controls
     layout: row
   - type: media
@@ -90,7 +90,7 @@ sections:
     anchor: motion-icon-set
   - type: media
     items:
-      - image: /images/uploads/business-card-1.jpg
+      - image: /images/uploads/business-card-1.webp
         playback: controls
     layout: row
   - type: quote
