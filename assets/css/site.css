@@ -1584,18 +1584,13 @@ html.motion .project-card.in-view .project-img {
 
 .view-disc span {
 	position: absolute;
-	left: -2.6rem;
-	top: -2.6rem;
-	width: 5.2rem;
-	height: 5.2rem;
+	left: -0.875rem;
+	top: -0.875rem;
+	width: 1.75rem;
+	height: 1.75rem;
 	border-radius: 50%;
-	display: flex;
-	align-items: center;
-	justify-content: center;
-	background: var(--white);
-	color: #131313;
-	font-size: 0.8125rem;
-	letter-spacing: 0.01em;
+	background: var(--black);
+	border: 1px solid var(--grey-light);
 	transform: scale(0);
 	transition: transform 450ms var(--ease);
 }

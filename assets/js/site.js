@@ -139,11 +139,11 @@
     });
   });
 
-  // 7. A small "View" disc follows the pointer over projects
+  // 7. A small dark disc follows the pointer over projects
   const disc = document.createElement('div');
   disc.className = 'view-disc';
   disc.setAttribute('aria-hidden', 'true');
-  disc.innerHTML = '<span>View</span>';
+  disc.innerHTML = '<span></span>';
   document.body.appendChild(disc);
   let x = 0, y = 0, cx = 0, cy = 0, raf = null;
   const loop = () => {
