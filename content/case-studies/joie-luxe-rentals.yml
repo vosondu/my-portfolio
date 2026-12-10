@@ -11,6 +11,9 @@ seo:
 hero:
 - image: /images/Joie Luxe Rentals/Business Card Mockup 1.webp
   alt: Joie Luxe Rentals business cards
+live:
+  label: Instagram
+  url: https://www.instagram.com/joieluxerentals/
 details:
 - label: Client
   value: Joie Luxe Rentals

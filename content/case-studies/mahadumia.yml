@@ -10,6 +10,9 @@ seo:
 hero:
 - image: /images/Mahadumia/cover-img.webp
   alt: Mahadumia
+live:
+  label: Google Play
+  url: https://play.google.com/store/apps/developer?id=Mahadumia+Consult
 details:
 - label: Client
   value: Mahadumia (JUPEB and JAMB apps)
