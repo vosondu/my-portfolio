@@ -191,10 +191,20 @@
     x = e.clientX; y = e.clientY;
     if (!raf) raf = requestAnimationFrame(loop);
   }, { passive: true });
-  document.querySelectorAll('.project-card').forEach((c) => {
-    c.addEventListener('pointerenter', (e) => { if (!disc.classList.contains('on')) { cx = x = e.clientX; cy = y = e.clientY; } disc.classList.add('on'); });
-    c.addEventListener('pointerleave', () => disc.classList.remove('on'));
+  // Shown over project cards and over case study images that open in the lightbox.
+  // Delegated, because the lightbox marks its images after this script runs.
+  const target = (el) => el && el.closest && el.closest('.project-card, .lb-trigger');
+  document.addEventListener('pointerover', (e) => {
+    if (!target(e.target)) return;
+    if (!disc.classList.contains('on')) { cx = x = e.clientX; cy = y = e.clientY; disc.style.transform = `translate3d(${cx}px, ${cy}px, 0)`; }
+    disc.classList.add('on');
   });
+  document.addEventListener('pointerout', (e) => {
+    const from = target(e.target);
+    if (from && !from.contains(e.relatedTarget)) disc.classList.remove('on');
+  });
+  // Hide it while the lightbox is open
+  document.addEventListener('click', (e) => { if (target(e.target)) disc.classList.remove('on'); });
 })();
 
 (function () {

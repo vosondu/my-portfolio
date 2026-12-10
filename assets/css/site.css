@@ -1019,7 +1019,7 @@ a {
 
 /* Case study lightbox */
 .lb-trigger {
-	cursor: zoom-in;
+	cursor: pointer;
 }
 
 .lb-trigger:focus-visible {
