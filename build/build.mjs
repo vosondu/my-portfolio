@@ -457,6 +457,21 @@ ${entries.map(([p, d]) => `  <url>\n    <loc>${SITE}${p}</loc>\n    <lastmod>${d
 `;
 write('sitemap.xml', sitemap);
 
+// ---------- motion: hide intro text until it's ready to animate ----------
+// A tiny inline script in every page's <head> marks the page before anything
+// paints, so headings don't flash in and then animate. site.js lifts it.
+const MOTION_HEAD = `<script>(function(){try{if(!matchMedia('(prefers-reduced-motion: reduce)').matches&&'IntersectionObserver'in window)document.documentElement.classList.add('motion-wait')}catch(e){}})()</script>`;
+(function addMotionHead(dir) {
+	for (const name of fs.readdirSync(dir)) {
+		const full = path.join(dir, name);
+		if (fs.statSync(full).isDirectory()) { addMotionHead(full); continue; }
+		if (!name.endsWith('.html')) continue;
+		const html = fs.readFileSync(full, 'utf8');
+		if (html.includes('motion-wait') || !html.includes('</head>')) continue;
+		fs.writeFileSync(full, html.replace('<head>', `<head>\n\t${MOTION_HEAD}`));
+	}
+})(DIST);
+
 // Copy the generated preview images back next to the default one for local checks.
 console.log(`Built ${cases.length} case studies, ${articles.length} articles.`);
 if (problems.length) {

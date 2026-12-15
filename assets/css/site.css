@@ -1632,3 +1632,16 @@ html:not(.motion) .package-card {
 	transform: none;
 	pointer-events: auto;
 }
+
+/* Until site.js has split the intro text into lines, keep it hidden so it
+   doesn't flash in and then animate. Shows anyway after 3s as a safety net. */
+html.motion-wait .page-intro h1,
+html.motion-wait .page-intro > p,
+html.motion-wait .site-footer .cta .white {
+	visibility: hidden;
+	animation: motion-wait-show 0s linear 3s forwards;
+}
+
+@keyframes motion-wait-show {
+	to { visibility: visible; }
+}

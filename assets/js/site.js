@@ -6,6 +6,7 @@
   const root = document.documentElement;
 
   if (reduce || !('IntersectionObserver' in window)) {
+    root.classList.remove('motion-wait');
     document.querySelectorAll('.project-card, .package-card').forEach((c) => c.classList.add('in-view'));
     return;
   }
@@ -39,9 +40,12 @@
     return true;
   }
   const splitTargets = document.querySelectorAll('.page-intro h1, .page-intro > p, .site-footer .cta .white');
-  const runSplit = () => splitTargets.forEach((el) => {
-    if (splitLines(el)) io.observe(el);
-  });
+  const runSplit = () => {
+    splitTargets.forEach((el) => {
+      if (splitLines(el)) io.observe(el);
+    });
+    root.classList.remove('motion-wait');
+  };
   (document.fonts && document.fonts.ready ? document.fonts.ready : Promise.resolve()).then(runSplit);
   let rw;
   window.addEventListener('resize', () => {
