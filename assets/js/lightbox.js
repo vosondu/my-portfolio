@@ -1,7 +1,7 @@
 // Case study lightbox: click an image to view it full screen.
 // Arrow keys, on-screen arrows or swipe move through the page's images; Escape, X or the backdrop closes it.
 (function () {
-	const images = Array.prototype.slice.call(document.querySelectorAll('.cs-hero img, .cs-media img'));
+	const images = Array.prototype.slice.call(document.querySelectorAll('.cs-hero img, .cs-media img, .pair-media img'));
 	if (!images.length) return;
 
 	const box = document.createElement('div');

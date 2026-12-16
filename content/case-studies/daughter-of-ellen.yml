@@ -31,6 +31,9 @@ sections:
   items:
   - image: /images/DoE/logo-horizontal.webp
     alt: Daughter of Ellen horizontal logo in Deep Ocean on warm white
+- type: media
+  layout: beside
+  items:
   - image: /images/DoE/logomark.webp
     alt: The dœ logomark in white on Deep Ocean
 - type: text

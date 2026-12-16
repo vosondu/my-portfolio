@@ -1645,3 +1645,209 @@ html.motion-wait .site-footer .cta .white {
 @keyframes motion-wait-show {
 	to { visibility: visible; }
 }
+
+/* ---------- Case study gallery layout ----------
+   Images run (nearly) edge to edge; text keeps the reading column; single images
+   can sit on the same row as a text block (.cs-pair). On phones, single images go
+   fully edge to edge and multi-image rows become a swipeable strip. */
+:root {
+	--edge: 1.25rem;
+	--block-gap: 9rem;
+}
+
+/* Hero: full bleed, never taller than the screen */
+.cs-hero {
+	padding: 0 0 var(--block-gap);
+}
+
+.cs-hero.cs-one > img,
+.cs-hero.cs-one > video {
+	width: 100%;
+	height: min(calc(100vw / var(--ar, 1.7778)), 100svh);
+	aspect-ratio: auto;
+	object-fit: cover;
+}
+
+.cs-hero:not(.cs-one) {
+	padding-inline: var(--edge);
+}
+
+/* Media blocks span the page, with a slim edge */
+.cs-media {
+	padding: 0 var(--edge) var(--block-gap);
+}
+
+.cs-media.cs-one > img,
+.cs-media.cs-one > video,
+.cs-media.cs-one > .px {
+	width: min(100%, calc(100svh * var(--ar, 1.7778)));
+	margin-inline: auto;
+}
+
+.cs-media.cs-one > .logo-cell {
+	width: 100%;
+}
+
+.cs-media .cs-row {
+	gap: var(--edge);
+	max-width: calc(100svh * var(--row-ar) + (var(--n) - 1) * var(--edge));
+	margin-inline: auto;
+}
+
+.cs-media > .muted {
+	padding-inline: calc(var(--gutter) - var(--edge));
+}
+
+.cs-text,
+.cs-quote {
+	padding-bottom: var(--block-gap);
+}
+
+/* Image and text on one row */
+.cs-pair {
+	display: grid;
+	grid-template-columns: minmax(0, 7fr) minmax(0, 5fr);
+	align-items: center;
+	gap: clamp(2.5rem, 6vw, 7rem);
+	padding: 0 var(--edge) var(--block-gap);
+}
+
+.cs-pair.img-right {
+	grid-template-columns: minmax(0, 5fr) minmax(0, 7fr);
+}
+
+.cs-pair.img-right .pair-media {
+	order: 2;
+}
+
+.pair-media img,
+.pair-media video,
+.pair-media .logo-cell {
+	display: block;
+	width: min(100%, calc(92svh * var(--ar, 1)));
+	aspect-ratio: var(--ar, auto);
+	height: auto;
+	object-fit: cover;
+	background: var(--panel);
+}
+
+.cs-pair.img-right .pair-media img,
+.cs-pair.img-right .pair-media video,
+.cs-pair.img-right .pair-media .logo-cell {
+	margin-left: auto;
+}
+
+.pair-media .logo-cell img {
+	width: 45%;
+	aspect-ratio: auto;
+	background: none;
+}
+
+.pair-caption {
+	margin-top: 1rem;
+}
+
+.pair-text {
+	max-width: 34rem;
+}
+
+.cs-pair.img-left .pair-text {
+	padding-right: calc(var(--gutter) - var(--edge));
+}
+
+.cs-pair.img-right .pair-text {
+	padding-left: calc(var(--gutter) - var(--edge));
+	justify-self: start;
+}
+
+.pair-text p:first-child {
+	color: var(--white);
+}
+
+@media (max-width: 768px) {
+	:root {
+		--edge: 0px;
+		--block-gap: 5.5rem;
+	}
+
+	.cs-hero.cs-one > img,
+	.cs-hero.cs-one > video {
+		height: auto;
+		aspect-ratio: var(--ar, auto);
+	}
+
+	.cs-hero:not(.cs-one) {
+		padding-inline: 0;
+	}
+
+	/* Single images: edge to edge */
+	.cs-media.cs-one > img,
+	.cs-media.cs-one > video,
+	.cs-media.cs-one > .px {
+		width: 100%;
+	}
+
+	.cs-media > .muted {
+		padding-inline: var(--gutter);
+	}
+
+	/* Rows become a swipeable strip; the next image peeks in */
+	.cs-media .cs-row,
+	.cs-hero .cs-row {
+		--h: min(68svh, calc(84vw / var(--max-ar, 1)));
+		flex-direction: row;
+		gap: 0.75rem;
+		max-width: none;
+		overflow-x: auto;
+		overscroll-behavior-x: contain;
+		scroll-snap-type: x mandatory;
+		scroll-padding-inline: var(--gutter);
+		padding-inline: var(--gutter);
+		scrollbar-width: none;
+		-webkit-overflow-scrolling: touch;
+	}
+
+	.cs-media .cs-row::-webkit-scrollbar,
+	.cs-hero .cs-row::-webkit-scrollbar {
+		display: none;
+	}
+
+	.cs-hero .cs-row > *,
+	.cs-media .cs-row > * {
+		flex: none;
+		height: var(--h);
+		width: calc(var(--h) * var(--ar));
+		max-width: none;
+		scroll-snap-align: start;
+	}
+
+	/* A row that fits the screen anyway stays put */
+	.cs-row.fits {
+		overflow-x: visible;
+	}
+
+	.cs-pair,
+	.cs-pair.img-right {
+		grid-template-columns: minmax(0, 1fr);
+		gap: 2.25rem;
+	}
+
+	.cs-pair.img-right .pair-media {
+		order: 0;
+	}
+
+	.pair-media img,
+	.pair-media video,
+	.pair-media .logo-cell {
+		width: 100%;
+	}
+
+	.pair-caption {
+		padding-inline: var(--gutter);
+	}
+
+	.cs-pair.img-left .pair-text,
+	.cs-pair.img-right .pair-text {
+		padding: 0 var(--gutter);
+	}
+}

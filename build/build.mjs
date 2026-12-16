@@ -233,7 +233,8 @@ function mediaBlock(items, { cls = 'cs-media', hero = false, layout, caption, an
 		return `\t\t<div class="${cls}"${id}>\n\t\t\t<div class="cs-split">\n\t\t\t\t${els.join('\n\t\t\t\t')}\n\t\t\t</div>${cap}\n\t\t</div>`;
 	}
 	const rowAr = fmt(items.reduce((s, it) => s + ratioOf(it), 0));
-	return `\t\t<div class="${cls}"${id}>\n\t\t\t<div class="cs-row" style="--row-ar: ${rowAr}; --n: ${items.length};">\n\t\t\t\t${els.join('\n\t\t\t\t')}\n\t\t\t</div>${cap}\n\t\t</div>`;
+	const maxAr = fmt(Math.max(...items.map((it) => ratioOf(it))));
+	return `\t\t<div class="${cls}"${id}>\n\t\t\t<div class="cs-row" style="--row-ar: ${rowAr}; --max-ar: ${maxAr}; --n: ${items.length};">\n\t\t\t\t${els.join('\n\t\t\t\t')}\n\t\t\t</div>${cap}\n\t\t</div>`;
 }
 
 function textColourFor(hex) {
@@ -265,6 +266,42 @@ function section(block) {
 	}
 }
 
+// ---------- gallery pairing ----------
+// A single image (or video) sits on the same row as a neighbouring text block when:
+// - the media block's layout is 'beside' (always pairs, with the next text, else the previous), or
+// - layout is unset/row and it reads well: the image is portrait or square, or the text is short.
+// 'full' never pairs. Sides alternate down the page, starting with the image on the left.
+const textLen = (b) => cheerio.load(b.body || '', null, false).text().trim().length;
+function canPair(m, t) {
+	if (!m || !t || m.type !== 'media' || t.type !== 'text') return false;
+	const items = (m.items || []).filter((i) => i && (i.image || i.video));
+	if (items.length !== 1 || m.layout === 'split' || m.layout === 'full') return false;
+	if (m.layout === 'beside') return true;
+	const len = textLen(t);
+	return len > 0 && len <= 1000 && (ratioOf(items[0]) < 1.3 || len <= 320);
+}
+function pairBlock(m, t, imageLeft) {
+	const item = (m.items || []).filter((i) => i && (i.image || i.video))[0];
+	const id = m.anchor ? ` id="${escAttr(m.anchor)}"` : '';
+	const cap = m.caption ? `\n\t\t\t\t<p class="muted pair-caption">${esc(m.caption)}</p>` : '';
+	return `\t\t<div class="cs-pair ${imageLeft ? 'img-left' : 'img-right'}"${id} style="--ar: ${fmt(ratioOf(item))};">\n\t\t\t<div class="pair-media">\n\t\t\t\t${mediaEl(item)}${cap}\n\t\t\t</div>\n\t\t\t<div class="pair-text prose">\n\t\t\t\t${richText(t.body)}\n\t\t\t</div>\n\t\t</div>`;
+}
+function gallerySections(blocks) {
+	const out = [];
+	let pairs = 0;
+	for (let i = 0; i < blocks.length; i++) {
+		const b = blocks[i], next = blocks[i + 1];
+		// media followed by text
+		if (canPair(b, next)) { out.push(pairBlock(b, next, pairs++ % 2 === 0)); i++; continue; }
+		// text followed by media (unless that media would rather pair with the text after it)
+		if (canPair(next, b) && !(next.layout === 'beside' && canPair(next, blocks[i + 2]))) {
+			out.push(pairBlock(next, b, pairs++ % 2 === 0)); i++; continue;
+		}
+		out.push(section(b));
+	}
+	return out;
+}
+
 const caseTpl = read('build/templates/case-study.html');
 const cardName = (c) => (c.card && c.card.name) || c.title;
 
@@ -281,7 +318,7 @@ async function buildCase(c) {
 			: '';
 		parts.push(`\t\t<section class="cs-meta" aria-label="Project details">\n${c.details.map((d) => `\t\t\t<div><p class="muted">${esc(d.label)}</p><p>${esc(d.value)}</p></div>`).join('\n')}${live}\n\t\t</section>\n`);
 	}
-	for (const b of c.sections || []) { const h = section(b); if (h) parts.push(h); }
+	for (const h of gallerySections(c.sections || [])) if (h) parts.push(h);
 	parts.push(`\n\t\t<nav class="cs-next" aria-label="More work">\n\t\t\t<a href="/#work">All work</a>${next && next !== c ? `\n\t\t\t<a href="/${next.slug}"><span class="next-label">Next project</span>${esc(cardName(next))}</a>` : ''}\n\t\t</nav>\n\n\t</main>`);
 	const og = await ogImage(c.slug, (c.card && c.card.image) || (c.hero && c.hero[0] && c.hero[0].image));
 	const seo = c.seo || {};

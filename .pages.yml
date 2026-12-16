@@ -224,6 +224,10 @@ content:
                       label: Row (matching heights)
                     - value: split
                       label: Split (portrait video next to an image)
+                    - value: beside
+                      label: Beside text (one image on the same row as the text block next to it)
+                    - value: full
+                      label: Full width (one image, never placed beside text)
               - name: caption
                 label: Caption (optional)
                 type: string

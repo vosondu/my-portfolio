@@ -60,14 +60,14 @@
   });
 
   // 2. Blocks settle in once
-  document.querySelectorAll('.cs-meta, .cs-text, .cs-quote, .cs-next, main > section:not(.page-intro)').forEach((el) => {
+  document.querySelectorAll('.cs-meta, .cs-text, .cs-quote, .cs-next, .pair-text, main > section:not(.page-intro)').forEach((el) => {
     if (el.querySelector('.project-card, .package-card, .cs-media')) return;
     el.classList.add('reveal');
     io.observe(el);
   });
 
   // 3. Images wipe up into view and settle from a slight scale
-  const media = document.querySelectorAll('.cs-hero > img, .cs-hero > video, .cs-media.cs-one > img, .cs-media.cs-one > video, .cs-media.cs-one > .logo-cell, .cs-row > *, .cs-split > *, .swatches');
+  const media = document.querySelectorAll('.cs-hero > img, .cs-hero > video, .cs-media.cs-one > img, .cs-media.cs-one > video, .cs-media.cs-one > .logo-cell, .cs-row > *, .cs-split > *, .swatches, .pair-media > img, .pair-media > video, .pair-media > .logo-cell');
   // A fully clipped element never counts as visible to IntersectionObserver,
   // so we watch each image's (unclipped) parent and reveal its children.
   const wipeGroups = new Map();
@@ -230,4 +230,14 @@
       testimonialTrack.scrollBy({ left: direction * cardWidth, behavior: 'smooth' });
     });
   });
+})();
+
+(function () {
+  // On phones, multi-image rows scroll sideways; mark the ones that already fit.
+  const rows = document.querySelectorAll('.cs-row');
+  if (!rows.length) return;
+  const check = () => rows.forEach((r) => r.classList.toggle('fits', r.scrollWidth <= r.clientWidth + 2));
+  window.addEventListener('resize', check);
+  window.addEventListener('load', check);
+  check();
 })();
