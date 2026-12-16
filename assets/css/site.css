@@ -2079,3 +2079,35 @@ html.motion-wait .site-footer .cta .white {
 		--media-gap: 0.75rem;
 	}
 }
+
+/* ---------- Home work grid, gallery style ----------
+   Same language as the case studies: the grid runs nearly edge to edge,
+   cards sit one row-gap apart, captions line up with the text column on phones. */
+#work.section {
+	padding-left: var(--edge);
+	padding-right: var(--edge);
+}
+
+#work .projects-grid {
+	column-gap: var(--edge);
+	row-gap: 2.5rem;
+}
+
+#work .project-pair {
+	column-gap: var(--edge);
+}
+
+#work .project-caption {
+	padding-top: 0.85rem;
+}
+
+@media (max-width: 768px) {
+	#work .projects-grid,
+	#work .project-pair {
+		row-gap: 2.25rem;
+	}
+
+	#work .project-caption {
+		padding-inline: var(--gutter);
+	}
+}
