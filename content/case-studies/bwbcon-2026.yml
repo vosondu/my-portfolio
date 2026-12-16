@@ -10,6 +10,7 @@ seo:
 hero:
 - image: /images/BWBCON 2026/1.webp
   alt: BWBCON 2026
+about: '<p>Early on, I was torn between leaning into the blockchain side of BWBCON or the community side. The blockchain world was already full of tech-forward events that all looked alike: blue, sharp, futuristic.</p><p>What made BWBCON different was who it was for: doctors, engineers, lawyers, economists, petty traders and students. It existed to answer the question of the everyday person who has heard of blockchain tech: how does this affect me?</p><p>So I chose the community side. Purple, because it’s inviting and stands out in a market dominated by blue. And rounded corners on the logomark, after the sharp-edged version I first sketched felt less welcoming to the people it was meant to invite in.</p>'
 details:
 - label: Client
   value: CBC Abraka, SiBAN
@@ -19,10 +20,7 @@ details:
   value: Graphic designer, leading a two-person design team
 sections:
 - type: text
-  body: |
-    <p>Early on, I was torn between leaning into the blockchain side of BWBCON or the community side. The blockchain world was already full of tech-forward events that all looked alike: blue, sharp, futuristic.</p>
-    <p>What made BWBCON different was who it was for: doctors, engineers, lawyers, economists, petty traders and students. It existed to answer the question of the everyday person who has heard of blockchain tech: how does this affect me?</p>
-    <p>So I chose the community side. Purple, because it’s inviting and stands out in a market dominated by blue. And rounded corners on the logomark, after the sharp-edged version I first sketched felt less welcoming to the people it was meant to invite in.</p>
+  body: <p>A blockchain conference for everyday people, not insiders. Purple and rounded corners, to stand apart from a sea of blue and to invite them in.</p>
 - type: media
   items:
   - image: /images/BWBCON 2026/logo.webp

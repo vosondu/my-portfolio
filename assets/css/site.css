@@ -1637,6 +1637,7 @@ html:not(.motion) .package-card {
    doesn't flash in and then animate. Shows anyway after 3s as a safety net. */
 html.motion-wait .page-intro h1,
 html.motion-wait .page-intro > p,
+html.motion-wait .page-intro > .cs-actions,
 html.motion-wait .site-footer .cta .white {
 	visibility: hidden;
 	animation: motion-wait-show 0s linear 3s forwards;
@@ -1849,5 +1850,209 @@ html.motion-wait .site-footer .cta .white {
 	.cs-pair.img-left .pair-text,
 	.cs-pair.img-right .pair-text {
 		padding: 0 var(--gutter);
+	}
+}
+
+/* ---------- About the project ----------
+   The full write-up and project details live in a side panel, away from the gallery. */
+.cs-actions {
+	--d: 450ms;
+	transition-delay: var(--d) !important;
+	display: flex;
+	flex-wrap: wrap;
+	align-items: center;
+	gap: 1rem 2rem;
+	margin-top: 2.25rem !important;
+}
+
+.about-toggle {
+	display: inline-flex;
+	align-items: center;
+	gap: 0.75rem;
+	font: inherit;
+	font-weight: var(--fw);
+	color: var(--white);
+	background: none;
+	border: 1px solid var(--grey-light);
+	border-radius: 999px;
+	padding: 0.55rem 1.1rem 0.55rem 1.25rem;
+	cursor: pointer;
+	transition: border-color 300ms ease, background-color 300ms ease;
+}
+
+.about-toggle:hover,
+.about-toggle:focus-visible,
+.about-toggle[aria-expanded="true"] {
+	border-color: var(--grey-mid);
+	background: var(--panel);
+	outline: none;
+}
+
+/* A plus that turns into a cross */
+.about-icon {
+	position: relative;
+	width: 0.7rem;
+	height: 0.7rem;
+	transition: transform 450ms var(--ease);
+}
+
+.about-icon::before,
+.about-icon::after {
+	content: "";
+	position: absolute;
+	left: 0;
+	top: 50%;
+	width: 100%;
+	height: 1px;
+	background: currentColor;
+}
+
+.about-icon::after {
+	transform: rotate(90deg);
+}
+
+.about-toggle[aria-expanded="true"] .about-icon {
+	transform: rotate(45deg);
+}
+
+.cs-live {
+	color: var(--grey-mid);
+}
+
+.about-panel {
+	position: fixed;
+	top: 0;
+	right: 0;
+	bottom: 0;
+	z-index: 120;
+	width: min(36rem, 42vw);
+	background: var(--panel);
+	border-left: 1px solid var(--grey-faint);
+	overflow-y: auto;
+	overscroll-behavior: contain;
+	transform: translateX(100%);
+	transition: transform 700ms var(--ease);
+	visibility: hidden;
+}
+
+.about-panel.is-open {
+	transform: none;
+	visibility: visible;
+}
+
+.about-panel[hidden] {
+	display: block;
+}
+
+.about-inner {
+	padding: 2.25rem 3rem 5rem;
+}
+
+.about-head {
+	display: flex;
+	justify-content: space-between;
+	align-items: baseline;
+	gap: 1rem;
+	margin-bottom: 3rem;
+}
+
+.about-head h2 {
+	font: inherit;
+	font-weight: var(--fw);
+}
+
+.about-close {
+	font: inherit;
+	font-weight: var(--fw);
+	color: var(--grey-mid);
+	background: none;
+	border: 0;
+	cursor: pointer;
+	padding: 0.25rem 0;
+}
+
+.about-close:hover,
+.about-close:focus-visible {
+	color: var(--white);
+	outline: none;
+}
+
+.about-meta {
+	display: grid;
+	grid-template-columns: repeat(2, minmax(0, 1fr));
+	gap: 1.5rem 2rem;
+	padding-bottom: 2.5rem;
+	margin-bottom: 2.5rem;
+	border-bottom: 1px solid var(--grey-faint);
+}
+
+.about-meta dd {
+	margin: 0.2rem 0 0;
+	color: var(--white);
+}
+
+.about-body p + p {
+	margin-top: 1.25rem;
+}
+
+.about-body p.white {
+	padding-left: 1.25rem;
+	border-left: 1px solid var(--grey-light);
+}
+
+/* Panel content eases in after the panel arrives */
+.about-panel .about-inner > * {
+	opacity: 0;
+	transform: translateY(12px);
+	transition: opacity 600ms ease, transform 800ms var(--ease);
+}
+
+.about-panel.is-open .about-inner > * {
+	opacity: 1;
+	transform: none;
+}
+
+.about-panel.is-open .about-inner > :nth-child(2) { transition-delay: 120ms; }
+.about-panel.is-open .about-inner > :nth-child(3) { transition-delay: 220ms; }
+
+@media (max-width: 1100px) {
+	.about-panel {
+		width: min(34rem, 60vw);
+	}
+}
+
+@media (max-width: 768px) {
+	.about-panel {
+		top: auto;
+		left: 0;
+		width: 100%;
+		height: 92svh;
+		border-left: 0;
+		border-top: 1px solid var(--grey-faint);
+		border-radius: 1.25rem 1.25rem 0 0;
+		transform: translateY(100%);
+	}
+
+	.about-inner {
+		padding: 1.5rem var(--gutter) 4rem;
+	}
+
+	.about-head {
+		position: sticky;
+		top: -1.5rem;
+		padding: 1.5rem 0 1rem;
+		margin: -1.5rem 0 2rem;
+		background: var(--panel);
+	}
+
+	.about-meta {
+		grid-template-columns: minmax(0, 1fr);
+	}
+}
+
+@media (prefers-reduced-motion: reduce) {
+	.about-panel,
+	.about-panel .about-inner > * {
+		transition: none;
 	}
 }

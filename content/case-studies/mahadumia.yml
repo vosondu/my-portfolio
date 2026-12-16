@@ -10,6 +10,7 @@ seo:
 hero:
 - image: /images/Mahadumia/cover-img.webp
   alt: Mahadumia
+about: '<p>Mahadumia’s identity was already in place. My role was to carry it into motion and app store visuals built for a fast-scrolling, mobile-first student audience.</p><p>One rule shaped the motion work: no text stayed on screen for longer than 3 seconds. That was a compromise on accessibility, and we knew it. But our students scroll fast, and slower animation would have lost them, so we designed for them first.</p>'
 live:
   label: Google Play
   url: https://play.google.com/store/apps/developer?id=Mahadumia+Consult
@@ -22,9 +23,7 @@ details:
   value: 2025 to 2026
 sections:
 - type: text
-  body: |
-    <p>Mahadumia’s identity was already in place. My role was to carry it into motion and app store visuals built for a fast-scrolling, mobile-first student audience.</p>
-    <p>One rule shaped the motion work: no text stayed on screen for longer than 3 seconds. That was a compromise on accessibility, and we knew it. But our students scroll fast, and slower animation would have lost them, so we designed for them first.</p>
+  body: <p>Motion and app store visuals for a fast-scrolling student audience. No text stays on screen longer than 3 seconds.</p>
 - type: media
   items:
   - image: /images/Mahadumia/ad-1.webp

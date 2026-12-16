@@ -162,6 +162,13 @@ content:
           label: Shape override (advanced)
           description: Leave empty. The shape is read from the file. Only fill this to force a crop, as width divided by height (e.g. 1.5).
           type: number
+      - name: about
+        label: About the project (the full story, shown in a side panel)
+        description: The longer write-up lives here, away from the gallery. Keep the gallery text to short notes.
+        type: rich-text
+        options:
+          format: html
+          media: false
       - name: live
         label: Where the brand lives (shown as a link under the project details)
         type: object

@@ -12,6 +12,7 @@ hero:
 - video: /images/Centratutor/vids/logo-animation.mp4
   image: /images/Centratutor/case-study-cover.webp
   playback: autoplay
+about: '<p>Centratutor already had an identity. The job was to extend it across app stores, motion and social without diluting it: consistent with the system, fresh in every placement.</p>'
 live:
   label: Google Play
   url: https://play.google.com/store/apps/details?id=com.centratutor.centratutors_app
@@ -24,8 +25,7 @@ details:
   value: 2025 to 2026
 sections:
 - type: text
-  body: |
-    <p>Centratutor already had an identity. The job was to extend it across app stores, motion and social without diluting it: consistent with the system, fresh in every placement.</p>
+  body: <p>Extending an existing identity across app stores, motion and social without diluting it.</p>
 - type: media
   items:
   - image: /images/Centratutor/ad-1.webp

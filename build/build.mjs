@@ -306,20 +306,32 @@ const caseTpl = read('build/templates/case-study.html');
 const cardName = (c) => (c.card && c.card.name) || c.title;
 
 async function buildCase(c) {
+	let aboutPanel = '';
 	const idx = homeOrder.indexOf(c);
 	const next = homeOrder.length > 1 ? homeOrder[(idx + 1) % homeOrder.length] : null;
+	const hasLive = c.live && /^https?:\/\//.test(c.live.url || '');
+	const liveLink = hasLive
+		? `<a href="${escAttr(c.live.url)}" class="text-link" target="_blank" rel="noopener">${esc(c.live.label || 'Visit')}<span class="live-arrow" aria-hidden="true"> ↗</span></a>`
+		: '';
+	const hasAbout = !!(c.about && cheerio.load(c.about, null, false).text().trim());
+	const actions = hasAbout
+		? `\n\t\t\t<div class="cs-actions">\n\t\t\t\t<button type="button" class="about-toggle" aria-expanded="false" aria-controls="about-panel">About the project<span class="about-icon" aria-hidden="true"></span></button>${hasLive ? `\n\t\t\t\t<span class="cs-live">See it live: ${liveLink}</span>` : ''}\n\t\t\t</div>`
+		: '';
 	const parts = [
-		`\t<main>\n\t\t<section class="page-intro">\n\t\t\t<h1 class="white">${esc(c.title)}</h1>\n\t\t\t<p class="muted">${esc(c.subtitle || '')}</p>\n\t\t</section>\n`,
+		`\t<main>\n\t\t<section class="page-intro">\n\t\t\t<h1 class="white">${esc(c.title)}</h1>\n\t\t\t<p class="muted">${esc(c.subtitle || '')}</p>${actions}\n\t\t</section>\n`,
 		mediaBlock(c.hero, { cls: 'cs-hero', hero: true }) + '\n',
 	];
-	if (c.details && c.details.length) {
-		const live = c.live && /^https?:\/\//.test(c.live.url || '')
-			? `\n\t\t\t<div><p class="muted">See it live</p><p><a href="${escAttr(c.live.url)}" class="text-link" target="_blank" rel="noopener">${esc(c.live.label || 'Visit')}<span class="live-arrow" aria-hidden="true"> ↗</span></a></p></div>`
-			: '';
-		parts.push(`\t\t<section class="cs-meta" aria-label="Project details">\n${c.details.map((d) => `\t\t\t<div><p class="muted">${esc(d.label)}</p><p>${esc(d.value)}</p></div>`).join('\n')}${live}\n\t\t</section>\n`);
+	const details = (c.details || []).filter((d) => d && d.label && d.value);
+	if (hasAbout) {
+		const meta = details.map((d) => `\t\t\t\t<div><dt class="muted">${esc(d.label)}</dt><dd>${esc(d.value)}</dd></div>`).join('\n')
+			+ (hasLive ? `\n\t\t\t\t<div><dt class="muted">See it live</dt><dd>${liveLink}</dd></div>` : '');
+		aboutPanel = `\n\t<aside class="about-panel" id="about-panel" aria-labelledby="about-title" hidden data-lenis-prevent>\n\t\t<div class="about-inner">\n\t\t\t<div class="about-head">\n\t\t\t\t<h2 id="about-title" class="white">About the project</h2>\n\t\t\t\t<button type="button" class="about-close" aria-label="Close">Close</button>\n\t\t\t</div>\n\t\t\t<dl class="about-meta">\n${meta}\n\t\t\t</dl>\n\t\t\t<div class="prose about-body">\n\t\t\t\t${richText(c.about)}\n\t\t\t</div>\n\t\t</div>\n\t</aside>\n`;
+	} else if (details.length) {
+		const live = hasLive ? `\n\t\t\t<div><p class="muted">See it live</p><p>${liveLink}</p></div>` : '';
+		parts.push(`\t\t<section class="cs-meta" aria-label="Project details">\n${details.map((d) => `\t\t\t<div><p class="muted">${esc(d.label)}</p><p>${esc(d.value)}</p></div>`).join('\n')}${live}\n\t\t</section>\n`);
 	}
 	for (const h of gallerySections(c.sections || [])) if (h) parts.push(h);
-	parts.push(`\n\t\t<nav class="cs-next" aria-label="More work">\n\t\t\t<a href="/#work">All work</a>${next && next !== c ? `\n\t\t\t<a href="/${next.slug}"><span class="next-label">Next project</span>${esc(cardName(next))}</a>` : ''}\n\t\t</nav>\n\n\t</main>`);
+	parts.push(`\n\t\t<nav class="cs-next" aria-label="More work">\n\t\t\t<a href="/#work">All work</a>${next && next !== c ? `\n\t\t\t<a href="/${next.slug}"><span class="next-label">Next project</span>${esc(cardName(next))}</a>` : ''}\n\t\t</nav>\n\n\t</main>${aboutPanel}`);
 	const og = await ogImage(c.slug, (c.card && c.card.image) || (c.hero && c.hero[0] && c.hero[0].image));
 	const seo = c.seo || {};
 	const html = fill(caseTpl, {

@@ -10,6 +10,7 @@ seo:
 hero:
 - image: /images/Komis/cover-img.webp
   alt: Komi's Kitchen
+about: '<p>Komi’s Kitchen didn’t start as a business. It started as a nickname.</p><p>Komi had always been the one cooking at home in the village, but never took it seriously. Then came Lagos, and staying with a sister who started calling every meal “Komi’s kitchen.” The family were the ones who said: you can actually do this.</p><p>Komi never trained as a chef. The cooking came from home, and the promise was simple:</p><blockquote><p>“Any time you come to our restaurant to eat... you’ll literally get this flashback of the home meal you’ve been missing.”</p></blockquote><p>So the mascot wears indigenous attire, to signal home-made. The palette is earthy, deep brown and ochre gold, for a real, down-to-earth first impression, like the calabashes our mothers cooked with. And the wordmark is set in Dancing Script, for the artistic expression that runs through the whole story.</p><p>The tagline, “Tastes like home,” held food and heritage in a single phrase.</p><p>I kept the heritage story off the product labels and let them stay functional. A label has one job at the shelf, and the story lands better where people have time to read it.</p>'
 details:
 - label: Client
   value: Komi’s Kitchen
@@ -19,13 +20,7 @@ details:
   value: Food
 sections:
 - type: text
-  body: |
-    <p>Komi’s Kitchen didn’t start as a business. It started as a nickname.</p>
-    <p>Komi had always been the one cooking at home in the village, but never took it seriously. Then came Lagos, and staying with a sister who started calling every meal “Komi’s kitchen.” The family were the ones who said: you can actually do this.</p>
-    <p>From the moment we unpacked that story in discovery, I knew the identity had to carry pieces of it. Komi never trained as a chef. The cooking came from home, and the promise was simple:</p>
-    <blockquote><p>“Any time you come to our restaurant to eat... you’ll literally get this flashback of the home meal you’ve been missing.”</p></blockquote>
-    <p>So the mascot wears indigenous attire, to signal home-made. The palette is earthy, deep brown and ochre gold, for a real, down-to-earth first impression, like the calabashes our mothers cooked with. And the wordmark is set in Dancing Script, for the artistic expression that runs through the whole story.</p>
-    <p>The tagline went through several versions before we settled on “Tastes like home.” It stood out because it held food and heritage in a single phrase. It also helped that it didn’t sound cheesy (at least to us 😅).</p>
+  body: '<p>A home cook’s nickname turned food brand, built on one promise: tastes like home.</p>'
 - type: media
   items:
   - image: /images/Komis/logo-deep-brown.webp
@@ -64,8 +59,7 @@ sections:
   - image: /images/Komis/door-sign.webp
     alt: Komi’s Kitchen “yes, we’re open” door sign
 - type: text
-  body: |
-    <p>I kept the heritage story off the product labels and let them stay functional. A label has one job at the shelf, and the story lands better where people have time to read it.</p>
+  body: <p>The heritage story stays off the labels. A label has one job at the shelf.</p>
 - type: media
   items:
   - image: /images/Komis/granola-label.webp

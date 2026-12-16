@@ -10,6 +10,7 @@ seo:
 hero:
 - image: /images/DoE/tote-bag.webp
   alt: Daughter of Ellen tote bag with the dœ mark
+about: '<p>Daughter of Ellen (DoE) is an African-led organisation working on neurodiversity, disability inclusion and accessibility. I’m their in-house designer, and in November 2026 they asked me to redesign the logo.</p><p>The old mark didn’t carry the weight of what DoE stands for, and it fell apart at the small sizes a growing brand lives in: profile pictures, favicons, stamps.</p><p>Looking at peer organisations, most leaned on puzzle pieces or named the condition outright. None of them showed what DoE actually works for:</p><blockquote><p>Every neurodivergent child deserves to be seen, understood and supported early, with dignity, not charity.</p></blockquote><p>So the mark is a lowercase dœ, with the o and e sharing one stroke so they can’t be pulled apart. Different people, held in one system. Where the two letters lock, the shape quietly recalls the infinity symbol many in the neurodivergent community use. It’s there if you look for it, never announced.</p><p>An earlier version raised the e above the o. It looked sharper, but it could be read as “deo”. For a brand whose tagline is <em>Designed to Include</em>, a logo people have to work to read was the wrong call, so the letters came back to the same line.</p><p>The same thinking runs through the type. Atkinson Hyperlegible stays as the reading face because it was built for readers with low vision, and that matters more here than style. Headlines are set in Neue Kabel, the typeface the mark is drawn from, so the logo and the headlines speak with one voice.</p><p>Deep Ocean carries the brand. Heritage Copper is kept for its big moments, so it still means something when it shows up.</p><p>The identity went live with DoE’s new Instagram page. The direction there was a human feel over text-heavy posts: warm photography, plain-language headlines, one idea per slide, for an audience of mostly parents and teachers.</p>'
 live:
   label: Instagram
   url: https://www.instagram.com/thedaughterofellenorg/
@@ -21,12 +22,6 @@ details:
 - label: Sector
   value: Non-profit, neurodiversity and inclusion
 sections:
-- type: text
-  body: |
-    <p>Daughter of Ellen (DoE) is an African-led organisation working on neurodiversity, disability inclusion and accessibility. I’m their in-house designer, and in November 2026 they asked me to redesign the logo.</p>
-    <p>The old mark didn’t carry the weight of what DoE stands for, and it fell apart at the small sizes a growing brand lives in: profile pictures, favicons, stamps.</p>
-    <p>Looking at peer organisations, most leaned on puzzle pieces or named the condition outright. None of them showed what DoE actually works for:</p>
-    <blockquote><p>Every neurodivergent child deserves to be seen, understood and supported early, with dignity, not charity.</p></blockquote>
 - type: media
   items:
   - image: /images/DoE/logo-horizontal.webp
@@ -37,10 +32,7 @@ sections:
   - image: /images/DoE/logomark.webp
     alt: The dœ logomark in white on Deep Ocean
 - type: text
-  body: |
-    <p>So the mark is a lowercase dœ, with the o and e sharing one stroke so they can’t be pulled apart. Different people, held in one system. Where the two letters lock, the shape quietly recalls the infinity symbol many in the neurodivergent community use. It’s there if you look for it, never announced.</p>
-    <p>An earlier version raised the e above the o. It looked sharper, but it could be read as “deo”. For a brand whose tagline is <em>Designed to Include</em>, a logo people have to work to read was the wrong call, so the letters came back to the same line.</p>
-    <p>The same thinking runs through the type. Atkinson Hyperlegible stays as the reading face because it was built for readers with low vision, and that matters more here than style. Headlines are set in Neue Kabel, the typeface the mark is drawn from, so the logo and the headlines speak with one voice.</p>
+  body: <p>A lowercase dœ, the o and e sharing one stroke so they can’t be pulled apart. Different people, held in one system.</p><p>An earlier version raised the e. It could be read as “deo”, so the letters came back to one line.</p>
 - type: colours
   label: Daughter of Ellen core palette
   colours:
@@ -55,8 +47,7 @@ sections:
   - name: Warm White
     hex: '#F4F1EB'
 - type: text
-  body: |
-    <p>Deep Ocean carries the brand. Heritage Copper is kept for its big moments, so it still means something when it shows up.</p>
+  body: <p>Deep Ocean carries the brand. Heritage Copper is kept for its big moments.</p>
 - type: media
   items:
   - image: /images/DoE/sweatshirt.webp
@@ -72,8 +63,7 @@ sections:
   - image: /images/DoE/instagram-profile.webp
     alt: Daughter of Ellen Instagram profile with the dœ mark and new bio
 - type: text
-  body: |
-    <p>The identity went live with DoE’s new Instagram page. The direction there was a human feel over text-heavy posts: warm photography, plain-language headlines, one idea per slide. The audience is mostly parents and teachers, and the posts are written to be understood on a first read.</p>
+  body: '<p>Live on DoE’s new Instagram: warm photography, plain-language headlines, one idea per slide.</p>'
 - type: media
   items:
   - image: /images/DoE/carousel-misread.webp
@@ -91,8 +81,7 @@ sections:
   - image: /images/DoE/carousel-phone.webp
     alt: 'Carousel cover: You carry a free assistant everywhere.'
 - type: text
-  body: |
-    <p>Two motion pieces in the new identity: a short guide for parents on what to say instead of “calm down”, and a call for volunteers for International Volunteer Day.</p>
+  body: '<p>Two motion pieces: what to say instead of “calm down”, and a call for volunteers.</p>'
 - type: media
   items:
   - video: /images/DoE/vids/calm-a-child.mp4

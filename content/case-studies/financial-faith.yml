@@ -4,97 +4,66 @@ hidden: false
 card:
   video: /images/hover/financial-faith.mp4
   image: /images/uploads/ig-story.webp
-  alt: Financial Faith Instagram story screen on a phone against a warm umber
-    background
+  alt: Financial Faith Instagram story screen on a phone against a warm umber background
   tags: Brand Identity · Financial Coaching
 seo:
-  title: "Financial Faith: Financial Coaching Brand Identity"
-  description: Discover the complete brand motion identity and dynamic billboard
-    screen mockup for Financial Faith, featuring a warm, organic color palette
-    of deep espresso, rustic umber, and burnished gold, coupled with bespoke
-    neo-soul sound design and tactile micro-foley.
+  title: 'Financial Faith: Financial Coaching Brand Identity'
+  description: Discover the complete brand motion identity and dynamic billboard screen mockup for Financial Faith, featuring a warm, organic color palette of deep espresso, rustic umber, and burnished gold, coupled with bespoke neo-soul sound design and tactile micro-foley.
 hero:
-  - video: /images/Financial Faith/vids/Brand In Action.mp4
-    alt: A dynamic motion design showcase highlighting the core visual elements of
-      the Financial Faith brand. The sequence opens with warm lifestyle
-      photography slides, transitions into an animated presentation of the
-      brand's primary color palette (Deep Espresso, Rustic Umber, Burnished
-      Gold, and Warm Alabaster), showcases a structured icon pattern grid, and
-      concludes with a polished UI dashboard preview and the final interlocking
-      DNA "f" logo reveal, synchronized precisely with custom neo-soul music, UI
-      glides, grid snaps, and an authoritative branding chime.
-    playback: controls
+- video: /images/Financial Faith/vids/Brand In Action.mp4
+  alt: A dynamic motion design showcase highlighting the core visual elements of the Financial Faith brand. The sequence opens with warm lifestyle photography slides, transitions into an animated presentation of the brand's primary color palette (Deep Espresso, Rustic Umber, Burnished Gold, and Warm Alabaster), showcases a structured icon pattern grid, and concludes with a polished UI dashboard preview and the final interlocking DNA "f" logo reveal, synchronized precisely with custom neo-soul music, UI glides, grid snaps, and an authoritative branding chime.
+  playback: controls
+about: '<p>Faith Ifeanacho coaches young professionals on money through personality, starting with how each person naturally relates to it. Most financial advisers sound alike. This identity had to feel like being understood rather than assessed, closer to listening in therapy than to advice. The voice gets one test: does this sound like we are diagnosing someone, or genuinely trying to understand them?</p><p>My first routes, a fingerprint rising into an ascent and a curved monogram, felt too mathematical to Faith. The final mark interlocks two f’s into a form that reads as a DNA strand. Her method is Your Money Personality, and DNA is unique to each person, like the personality her coaching starts from.</p><p>The palette is warm: deep espresso, rustic umber and burnished gold, to feel rooted and premium without being trendy or noisy. The motion identity adds neo-soul sound design and tactile micro-foley.</p>'
 details:
-  - label: Client
-    value: Financial Faith
-  - label: Scope
-    value: Logomark, brand guidelines, LinkedIn banner, motion identity
-  - label: Year
-    value: "2026"
+- label: Client
+  value: Financial Faith
+- label: Scope
+  value: Logomark, brand guidelines, LinkedIn banner, motion identity
+- label: Year
+  value: '2026'
 sections:
-  - type: text
-    body: <p></p>
-  - type: media
-    items:
-      - image: /images/uploads/bus-stop.webp
-        playback: controls
-      - image: /images/uploads/linkedin-profile.webp
-        playback: controls
-    layout: row
-  - type: media
-    items:
-      - image: /images/uploads/artboard-6.png
-        playback: controls
-      - image: /images/uploads/artboard-7.png
-        playback: controls
-      - image: /images/uploads/artboard-11.png
-        playback: controls
-    layout: row
-  - type: text
-    body: "<p>Faith Ifeanacho coaches young professionals on money through
-      personality, starting with how each person naturally relates to it. Most
-      financial advisers sound alike. This identity had to feel like being
-      understood rather than assessed, closer to listening in therapy than to
-      advice. The voice gets one test: does this sound like we are diagnosing
-      someone, or genuinely trying to understand them?</p><p>My first routes, a
-      fingerprint rising into an ascent and a curved monogram, felt too
-      mathematical to Faith. The final mark interlocks two f’s into a form that
-      reads as a DNA strand. Her method is Your Money Personality, and DNA is
-      unique to each person, like the personality her coaching starts
-      from.</p><p>Green and purple were once in mind. The palette went warm
-      instead: deep espresso, rustic umber and burnished gold, to feel rooted
-      and premium without being trendy or noisy. The motion identity adds
-      neo-soul sound design and tactile micro-foley.</p>"
-  - type: media
-    items:
-      - video: /images/Financial Faith/vids/Billboard Mockup.mp4
-        alt: A cinematic video mockup of a high-end outdoor billboard displaying the
-          Financial Faith brand identity against a moving camera push-in. The
-          screen features the interlocking DNA double-helix "f" logomark set
-          within a warm, architectural aesthetic of deep espresso and burnished
-          gold. The motion piece seamlessly integrates smooth green-screen
-          chroma keying, scale animation, and a custom warm neo-soul
-          instrumental track with bespoke tactile sound effects.
-        playback: controls
-    layout: row
-  - type: media
-    items:
-      - image: /images/uploads/ig-story.webp
-        playback: controls
-    layout: row
-  - type: media
-    items:
-      - video: /images/Financial Faith/vids/Motion Icon Set.mp4
-        playback: controls
-    layout: row
-    anchor: motion-icon-set
-  - type: media
-    items:
-      - image: /images/uploads/business-card-1.webp
-        playback: controls
-    layout: row
-  - type: quote
-    quote: Victor recently worked on my brand identity and I must say, he is
-      exceptional at his work. He is very detailed and attentive too. I highly
-      recommend him.
-    author: Faith Ifeanacho
+- type: text
+  body: <p>Money coaching that starts with personality. The identity had to feel like being understood, not assessed.</p>
+- type: media
+  items:
+  - image: /images/uploads/bus-stop.webp
+    playback: controls
+  - image: /images/uploads/linkedin-profile.webp
+    playback: controls
+  layout: row
+- type: media
+  items:
+  - image: /images/uploads/artboard-6.png
+    playback: controls
+  - image: /images/uploads/artboard-7.png
+    playback: controls
+  - image: /images/uploads/artboard-11.png
+    playback: controls
+  layout: row
+- type: text
+  body: '<p>Two interlocking f’s that read as a DNA strand: unique to each person, like the money personality her coaching starts from.</p>'
+- type: media
+  items:
+  - video: /images/Financial Faith/vids/Billboard Mockup.mp4
+    alt: A cinematic video mockup of a high-end outdoor billboard displaying the Financial Faith brand identity against a moving camera push-in. The screen features the interlocking DNA double-helix "f" logomark set within a warm, architectural aesthetic of deep espresso and burnished gold. The motion piece seamlessly integrates smooth green-screen chroma keying, scale animation, and a custom warm neo-soul instrumental track with bespoke tactile sound effects.
+    playback: controls
+  layout: row
+- type: media
+  items:
+  - image: /images/uploads/ig-story.webp
+    playback: controls
+  layout: row
+- type: media
+  items:
+  - video: /images/Financial Faith/vids/Motion Icon Set.mp4
+    playback: controls
+  layout: row
+  anchor: motion-icon-set
+- type: media
+  items:
+  - image: /images/uploads/business-card-1.webp
+    playback: controls
+  layout: row
+- type: quote
+  quote: Victor recently worked on my brand identity and I must say, he is exceptional at his work. He is very detailed and attentive too. I highly recommend him.
+  author: Faith Ifeanacho

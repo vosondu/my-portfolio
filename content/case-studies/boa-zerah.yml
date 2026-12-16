@@ -12,6 +12,7 @@ hero:
   alt: BOA Zerah business card
 - image: /images/BOA Zerah/Delivery Truck.webp
   alt: BOA Zerah delivery truck
+about: '<p>Zerah is Hebrew for shining. My first sketches tried to make the wordmark itself shine, and none of them worked: they either lost the idea of shining, or leaned so far into it that the name stopped reading as a name.</p><p>So the meaning moved into the mark. Its divergent rays carry it outward: one source of energy reaching into trade, energy, production and supply chain at once.</p><p>Four colours, none dominant, because no single sector defines the business.</p>'
 details:
 - label: Client
   value: BOA Zerah, Lagos
@@ -21,10 +22,7 @@ details:
   value: '2025'
 sections:
 - type: text
-  body: |
-    <p>Zerah is Hebrew for shining. My first sketches tried to make the wordmark itself shine, and none of them worked: they either lost the idea of shining, or leaned so far into it that the name stopped reading as a name.</p>
-    <p>So the meaning moved into the mark. Its divergent rays carry it outward: one source of energy reaching into trade, energy, production and supply chain at once.</p>
-    <p>Four colours, none dominant, because no single sector defines the business.</p>
+  body: '<p>Zerah is Hebrew for shining. The mark’s rays carry it: one source of energy reaching into trade, energy, production and supply chain at once.</p>'
 - type: media
   items:
   - image: /images/BOA Zerah/PNGs/1-Blue.png
@@ -39,6 +37,8 @@ sections:
     alt: BOA Zerah logo concept sketches
   - image: /images/BOA Zerah/Construction Helmet 2.webp
     alt: BOA Zerah construction helmet
+- type: text
+  body: <p>Four colours, none dominant, because no single sector defines the business.</p>
 - type: colours
   label: BOA Zerah colour palette
   colours:

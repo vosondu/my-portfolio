@@ -60,7 +60,7 @@
   });
 
   // 2. Blocks settle in once
-  document.querySelectorAll('.cs-meta, .cs-text, .cs-quote, .cs-next, .pair-text, main > section:not(.page-intro)').forEach((el) => {
+  document.querySelectorAll('.cs-actions, .cs-meta, .cs-text, .cs-quote, .cs-next, .pair-text, main > section:not(.page-intro)').forEach((el) => {
     if (el.querySelector('.project-card, .package-card, .cs-media')) return;
     el.classList.add('reveal');
     io.observe(el);
@@ -240,4 +240,41 @@
   window.addEventListener('resize', check);
   window.addEventListener('load', check);
   check();
+})();
+
+(function () {
+  // "About the project": a side panel on desktop, a sheet on phones.
+  const panel = document.getElementById('about-panel');
+  const toggle = document.querySelector('.about-toggle');
+  if (!panel || !toggle) return;
+  const closeBtn = panel.querySelector('.about-close');
+  const phone = window.matchMedia('(max-width: 768px)');
+  const scroller = () => (typeof lenis !== 'undefined' ? lenis : null);
+  let lastFocus = null;
+
+  function open() {
+    lastFocus = document.activeElement;
+    panel.hidden = false;
+    requestAnimationFrame(() => panel.classList.add('is-open'));
+    toggle.setAttribute('aria-expanded', 'true');
+    if (phone.matches) { document.documentElement.style.overflow = 'hidden'; const l = scroller(); if (l) l.stop(); }
+    setTimeout(() => closeBtn.focus({ preventScroll: true }), 50);
+  }
+  function close() {
+    panel.classList.remove('is-open');
+    toggle.setAttribute('aria-expanded', 'false');
+    document.documentElement.style.overflow = '';
+    const l = scroller(); if (l) l.start();
+    setTimeout(() => { if (!panel.classList.contains('is-open')) panel.hidden = true; }, 700);
+    if (lastFocus) lastFocus.focus({ preventScroll: true });
+  }
+  toggle.addEventListener('click', () => (panel.classList.contains('is-open') ? close() : open()));
+  closeBtn.addEventListener('click', close);
+  document.addEventListener('keydown', (e) => { if (e.key === 'Escape' && panel.classList.contains('is-open')) close(); });
+  // Click outside the panel closes it (but not clicks on the toggle itself)
+  document.addEventListener('pointerdown', (e) => {
+    if (!panel.classList.contains('is-open')) return;
+    if (panel.contains(e.target) || toggle.contains(e.target)) return;
+    close();
+  });
 })();
