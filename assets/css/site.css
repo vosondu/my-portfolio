@@ -2056,3 +2056,26 @@ html.motion-wait .site-footer .cta .white {
 		transition: none;
 	}
 }
+
+/* Image rows sit close together, like a gallery wall: the gap between two media
+   blocks matches the gap inside a row. Text, pairs and quotes keep their breathing room. */
+:root {
+	--media-gap: var(--edge);
+}
+
+.cs-media {
+	padding-bottom: var(--media-gap);
+}
+
+.cs-media + .cs-text,
+.cs-media + .cs-quote,
+.cs-media + .cs-pair,
+.cs-media + .cs-next {
+	margin-top: calc(var(--block-gap) - var(--media-gap));
+}
+
+@media (max-width: 768px) {
+	:root {
+		--media-gap: 0.75rem;
+	}
+}
