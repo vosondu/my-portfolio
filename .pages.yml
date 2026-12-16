@@ -143,9 +143,9 @@ content:
           options:
             values:
               - value: controls
-                label: Play button (sound off, loops)
-              - value: autoplay
-                label: Plays by itself, no controls
+                label: Play button (for videos with sound)
+              - value: inview
+                label: Plays by itself while on screen (logo animations and silent videos; pauses when scrolled away)
         - name: background
           label: Logo box
           description: Put a logo inside a light or dark box instead of showing the image edge to edge.

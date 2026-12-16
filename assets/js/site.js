@@ -278,3 +278,22 @@
     close();
   });
 })();
+
+(function () {
+  // Silent videos and logo animations play while they're on screen and pause when scrolled away.
+  const vids = document.querySelectorAll('video[data-inview]');
+  if (!vids.length || !('IntersectionObserver' in window)) return;
+  if (window.matchMedia('(prefers-reduced-motion: reduce)').matches) return; // keep the play button
+  const io = new IntersectionObserver((entries) => {
+    entries.forEach((e) => {
+      const v = e.target;
+      if (e.isIntersecting && e.intersectionRatio >= 0.35) v.play().catch(() => {});
+      else v.pause();
+    });
+  }, { threshold: [0, 0.35] });
+  vids.forEach((v) => {
+    v.removeAttribute('controls');
+    v.muted = true;
+    io.observe(v);
+  });
+})();

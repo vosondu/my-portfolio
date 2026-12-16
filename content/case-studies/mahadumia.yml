@@ -36,7 +36,7 @@ sections:
     alt: Mahadumia ad
   - video: /images/Mahadumia/vids/Logo Outro.mp4
     image: /images/Mahadumia/vids/logo-outro-poster.webp
-    playback: controls
+    playback: inview
 - type: media
   items:
   - video: /images/Mahadumia/vids/video-1.mp4

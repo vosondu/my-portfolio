@@ -64,7 +64,7 @@ sections:
   items:
   - video: /images/Joie Luxe Rentals/Vids/Photo Gallery.mp4
     image: /images/Joie Luxe Rentals/Vids/video-poster.webp
-    playback: controls
+    playback: inview
   - image: /images/Joie Luxe Rentals/04 Free Tote Bag Mockup Holding By Hand.webp
     alt: Joie Luxe tote bag
   layout: split

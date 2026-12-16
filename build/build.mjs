@@ -204,8 +204,11 @@ function mediaEl(item, { hero = false, first = false } = {}) {
 	if (item.video) {
 		const poster = item.image ? ` poster="${url(item.image)}"` : '';
 		const label = item.alt ? ` aria-label="${alt}"` : '';
-		const mode = item.playback === 'autoplay'
-			? 'autoplay muted loop playsinline'
+		// 'inview' (and the older 'autoplay'): silent loops that play while on screen.
+		// Controls are rendered so the video still works without JS or with reduced motion;
+		// site.js removes them when it takes over.
+		const mode = item.playback === 'autoplay' || item.playback === 'inview'
+			? 'controls muted loop playsinline preload="metadata" data-inview'
 			: 'controls muted loop playsinline preload="metadata"';
 		return `<video ${mode}${poster} style="--ar: ${ar};"${label}><source src="${url(item.video)}" type="video/mp4" /></video>`;
 	}

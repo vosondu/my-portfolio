@@ -11,7 +11,7 @@ seo:
 hero:
 - video: /images/Centratutor/vids/logo-animation.mp4
   image: /images/Centratutor/case-study-cover.webp
-  playback: autoplay
+  playback: inview
 about: '<p>Centratutor already had an identity. The job was to extend it across app stores, motion and social without diluting it: consistent with the system, fresh in every placement.</p>'
 live:
   label: Google Play
