@@ -15,6 +15,9 @@
 	--size: 1.0625rem;
 	--gutter: 6.8rem;
 	--ease: cubic-bezier(.2, .9, .2, 1);
+	/* Gentler in and out, for reveals and anything closing */
+	--ease-soft: cubic-bezier(.65, 0, .35, 1);
+	--ease-calm: cubic-bezier(.33, 1, .68, 1);
 }
 
 *,
@@ -62,7 +65,7 @@ a {
 	background-size: 0% 1px, 100% 1px;
 	background-position: 0 100%, 0 100%;
 	background-repeat: no-repeat;
-	transition: background-size 450ms var(--ease);
+	transition: background-size 700ms var(--ease-calm);
 }
 
 .text-link:hover,
@@ -713,7 +716,7 @@ a {
 	flex: 1;
 	position: relative;
 	min-width: 0;
-	transition: flex 400ms cubic-bezier(0.22, 1, 0.36, 1);
+	transition: flex 800ms var(--ease-soft);
 	outline: none;
 }
 
@@ -728,7 +731,7 @@ a {
 	bottom: 0.9rem;
 	white-space: nowrap;
 	opacity: 0;
-	transition: opacity 250ms ease;
+	transition: opacity 500ms ease;
 }
 
 .swatch:hover .swatch-label,
@@ -1075,7 +1078,7 @@ html.lightbox-open body {
 
 /* Moving between images stays quicker so browsing doesn't drag */
 .lightbox.is-browsing .lb-stage img {
-	transition: opacity 350ms ease, transform 500ms cubic-bezier(.2, .9, .2, 1);
+	transition: opacity 550ms ease, transform 750ms var(--ease-calm);
 }
 
 .lb-stage img.is-ready {
@@ -1513,21 +1516,18 @@ html.motion .reveal.is-in {
 /* Images wipe up into view and settle from a slight scale */
 html.motion .wipe {
 	clip-path: inset(100% 0 0 0);
-	transform: scale(1.04);
-	transform-origin: 50% 100%;
-	transition: clip-path 1400ms var(--ease), transform 1600ms var(--ease);
+	transition: clip-path 1600ms var(--ease-soft);
 	transition-delay: var(--d, 0ms);
 }
 
 html.motion .wipe.is-in {
 	clip-path: inset(0 0 0 0);
-	transform: none;
 }
 
 /* Card images wipe in with their card */
 html.motion .project-card .project-img {
 	clip-path: inset(100% 0 0 0);
-	transition: clip-path 1400ms var(--ease) 100ms;
+	transition: clip-path 1600ms var(--ease-soft) 100ms;
 }
 
 html.motion .project-card.in-view .project-img {
@@ -1563,7 +1563,7 @@ html.motion .project-card.in-view .project-img {
 	height: 100%;
 	object-fit: cover;
 	opacity: 0;
-	transition: opacity 500ms ease;
+	transition: opacity 800ms ease;
 	pointer-events: none;
 }
 
@@ -1592,7 +1592,7 @@ html.motion .project-card.in-view .project-img {
 	background: var(--black);
 	border: 1px solid var(--grey-light);
 	transform: scale(0);
-	transition: transform 450ms var(--ease);
+	transition: transform 650ms var(--ease-calm);
 }
 
 .view-disc.on span {
@@ -1606,7 +1606,7 @@ html.motion .project-card.in-view .project-img {
 
 ::view-transition-old(root),
 ::view-transition-new(root) {
-	animation-duration: 320ms;
+	animation-duration: 600ms;
 	animation-timing-function: ease;
 }
 
@@ -1893,7 +1893,7 @@ html.motion-wait .site-footer .cta .white {
 	position: relative;
 	width: 0.7rem;
 	height: 0.7rem;
-	transition: transform 450ms var(--ease);
+	transition: transform 700ms var(--ease-soft);
 }
 
 .about-icon::before,
@@ -1931,13 +1931,16 @@ html.motion-wait .site-footer .cta .white {
 	overflow-y: auto;
 	overscroll-behavior: contain;
 	transform: translateX(100%);
-	transition: transform 700ms var(--ease);
 	visibility: hidden;
+	/* Closing: the text fades first, then the panel eases out; it only becomes
+	   invisible once it has fully left */
+	transition: transform 1000ms var(--ease-soft) 150ms, visibility 0s linear 1150ms;
 }
 
 .about-panel.is-open {
 	transform: none;
 	visibility: visible;
+	transition: transform 1000ms var(--ease), visibility 0s linear 0s;
 }
 
 .about-panel[hidden] {
@@ -2004,16 +2007,18 @@ html.motion-wait .site-footer .cta .white {
 .about-panel .about-inner > * {
 	opacity: 0;
 	transform: translateY(12px);
-	transition: opacity 600ms ease, transform 800ms var(--ease);
+	transition: opacity 500ms ease, transform 700ms var(--ease-soft);
 }
 
 .about-panel.is-open .about-inner > * {
 	opacity: 1;
 	transform: none;
+	transition: opacity 800ms ease, transform 1000ms var(--ease);
+	transition-delay: 250ms;
 }
 
-.about-panel.is-open .about-inner > :nth-child(2) { transition-delay: 120ms; }
-.about-panel.is-open .about-inner > :nth-child(3) { transition-delay: 220ms; }
+.about-panel.is-open .about-inner > :nth-child(2) { transition-delay: 380ms; }
+.about-panel.is-open .about-inner > :nth-child(3) { transition-delay: 480ms; }
 
 @media (max-width: 1100px) {
 	.about-panel {
@@ -2110,4 +2115,19 @@ html.motion-wait .site-footer .cta .white {
 	#work .project-caption {
 		padding-inline: var(--gutter);
 	}
+}
+
+/* Fullscreen video: show the whole frame (portrait videos included), with none of the
+   page's cropping, sizing or reveal styles carried over */
+video:fullscreen,
+video:-webkit-full-screen {
+	width: 100% !important;
+	height: 100% !important;
+	max-width: none !important;
+	max-height: none !important;
+	aspect-ratio: auto !important;
+	object-fit: contain !important;
+	clip-path: none !important;
+	transform: none !important;
+	background: #000;
 }

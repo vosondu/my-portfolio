@@ -85,7 +85,7 @@ sections:
 - type: media
   items:
   - video: /images/DoE/vids/calm-a-child.mp4
-    image: /images/DoE/vids/calm-a-child-poster.webp
+    image: /images/DoE/vids/calm-a-child-poster-31s.webp
     alt: Animated video for parents on what to say instead of “calm down”
     playback: controls
   - video: /images/DoE/vids/call-for-volunteers.mp4

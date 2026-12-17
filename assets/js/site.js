@@ -265,7 +265,7 @@
     toggle.setAttribute('aria-expanded', 'false');
     document.documentElement.style.overflow = '';
     const l = scroller(); if (l) l.start();
-    setTimeout(() => { if (!panel.classList.contains('is-open')) panel.hidden = true; }, 700);
+    setTimeout(() => { if (!panel.classList.contains('is-open')) panel.hidden = true; }, 1250);
     if (lastFocus) lastFocus.focus({ preventScroll: true });
   }
   toggle.addEventListener('click', () => (panel.classList.contains('is-open') ? close() : open()));
