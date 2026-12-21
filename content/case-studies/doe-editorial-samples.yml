@@ -1,0 +1,78 @@
+title: Editorial Samples
+subtitle: Daughter of Ellen · Training deck and workbook
+hidden: true
+card:
+  image: /images/DoE/editorial/deck-01.webp
+  alt: Module divider from the DOE Academy training deck
+  tags: Editorial · Information Design
+seo:
+  title: 'Editorial Samples: Daughter of Ellen'
+  description: 'Selected pages from two long-form projects for Daughter of Ellen: a 152-slide teacher training deck and the Early Explorers workbook.'
+hero:
+- image: /images/DoE/editorial/deck-01.webp
+  alt: 'Module 2 divider: Recognizing Barriers to Learning, Participation and Belonging, set over an abstract fence of coloured slats'
+about: '<p>Selected pages from two long-form documents I designed for Daughter of Ellen (DoE), an African-led neurodiversity and inclusion organisation.</p><p><strong>DOE Academy training deck.</strong> 152 slides across nine modules for a teacher training programme, built from a facilitator manual and a diagram brief that set the visual for every slide. Concept slides use abstract icon diagrams, classroom examples use two-panel scenes, and case studies pair one small scene with condensed text. I checked every case study and quote against the source manual before it went on a slide.</p><p><strong>Early Explorers workbook.</strong> A week-by-week workbook series for children aged 0 to 5 and their parents, printed A4 and perfect bound. Shown here is Week 3, My Feelings, about 90 pages: story pages, activities, section dividers and a parent evaluation.</p>'
+details:
+- label: Client
+  value: Daughter of Ellen
+- label: Scope
+  value: Layout, typography, information design, diagrams
+- label: Formats
+  value: 152-slide training deck · A4 print workbook
+sections:
+- type: text
+  body: '<p>Training deck. 152 slides, nine modules. Every concept gets a diagram, not a list of bullets.</p>'
+- type: media
+  items:
+  - image: /images/DoE/editorial/deck-02.webp
+    alt: 'Barrier Categories: five labelled vertical slats'
+  - image: /images/DoE/editorial/deck-03.webp
+    alt: 'Barrier Stacking: stacked blocks with leader-line callouts'
+- type: media
+  items:
+  - image: /images/DoE/editorial/deck-04.webp
+    alt: 'Stacked versus staged: a split-panel comparison'
+  - image: /images/DoE/editorial/deck-05.webp
+    alt: 'Belonging Is an Access Condition: a dot grid with one accent dot'
+- type: media
+  layout: full
+  items:
+  - image: /images/DoE/editorial/deck-06.webp
+    alt: 'ADHD and Executive Function: a two-column connector diagram'
+- type: media
+  items:
+  - image: /images/DoE/editorial/deck-07.webp
+    alt: 'Module 4 divider: Inclusive Communication, Language and Relationships, with word pills in several languages'
+  - image: /images/DoE/editorial/deck-08.webp
+    alt: 'Teacher A versus Teacher B: a two-panel illustrated case with a short scenario'
+- type: media
+  layout: full
+  items:
+  - image: /images/DoE/editorial/deck-09.webp
+    alt: 'Foundation AT Examples by Barrier: a two-column table'
+- type: text
+  body: '<p>Early Explorers workbook. Week 3, My Feelings, about 90 A4 pages for children aged 0 to 5 and their parents.</p>'
+- type: media
+  items:
+  - image: /images/DoE/editorial/workbook-01.webp
+    alt: 'Week 3 opener: My Feelings'
+  - image: /images/DoE/editorial/workbook-02.webp
+    alt: 'Weekly theme and goal panels'
+  - image: /images/DoE/editorial/workbook-03.webp
+    alt: 'Day 1 opener with learning objective card'
+- type: media
+  items:
+  - image: /images/DoE/editorial/workbook-04.webp
+    alt: 'Story page with two speech bubbles'
+  - image: /images/DoE/editorial/workbook-05.webp
+    alt: 'Workbook Activity section divider'
+  - image: /images/DoE/editorial/workbook-06.webp
+    alt: 'Matching activity in a two-column grid'
+- type: media
+  items:
+  - image: /images/DoE/editorial/workbook-07.webp
+    alt: 'Week 3 Final Activity section divider'
+  - image: /images/DoE/editorial/workbook-08.webp
+    alt: 'Parent evaluation table'
+  - image: /images/DoE/editorial/workbook-09.webp
+    alt: 'Let''s Learn page: pull quote, list and closing line'
