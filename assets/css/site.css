@@ -2131,3 +2131,27 @@ video:-webkit-full-screen {
 	transform: none !important;
 	background: #000;
 }
+
+/* Photo grid under a personal note */
+.note-gallery {
+	display: grid;
+	grid-template-columns: repeat(3, minmax(0, 1fr));
+	gap: 1rem;
+	max-width: 73rem;
+	margin-top: 6rem;
+}
+
+.note-gallery img {
+	display: block;
+	width: 100%;
+	aspect-ratio: 3 / 4;
+	object-fit: cover;
+}
+
+@media (max-width: 768px) {
+	.note-gallery {
+		grid-template-columns: repeat(2, minmax(0, 1fr));
+		gap: 0.5rem;
+		margin-top: 4rem;
+	}
+}

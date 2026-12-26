@@ -441,3 +441,20 @@ content:
         options:
           format: html
           media: false
+      - name: gallery
+        label: Photo grid (optional, shown under the note)
+        type: object
+        list:
+          collapsible:
+            collapsed: true
+            summary: "{alt}"
+        fields:
+          - name: image
+            label: Photo
+            type: image
+            options:
+              path: images/notes
+          - name: alt
+            label: Description
+            description: What the photo shows, for screen readers. Not displayed on the page.
+            type: string

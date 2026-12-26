@@ -446,7 +446,22 @@ ${body}
 }
 
 // ---------- notes ----------
+// Gallery photos often come straight from a phone, so the published copy is
+// resized and stripped of metadata (including location).
+async function noteGallery(items) {
+	const cells = [];
+	for (const it of items || []) {
+		const f = it && it.image && fileFor(it.image);
+		if (!f) continue;
+		const buf = await sharp(f).rotate().resize(1600, 2000, { fit: 'inside', withoutEnlargement: true }).toBuffer();
+		fs.writeFileSync(path.join(DIST, path.relative(ROOT, f)), buf);
+		cells.push(`<img src="${url(it.image)}" alt="${escAttr(it.alt || '')}" loading="lazy" />`);
+	}
+	return cells.length ? `\n\t\t\t\t<div class="note-gallery">\n${cells.join('\n')}\n\t\t\t\t</div>` : '';
+}
+
 async function buildNote(n) {
+	const gallery = await noteGallery(n.gallery);
 	const seo = n.seo || {};
 	const headline = seo.title || n.title;
 	const og = n.image ? await ogImage(`note-${n.slug}`, n.image) : null;
@@ -473,13 +488,14 @@ async function buildNote(n) {
 				<div class="article-body">
 ${richText(n.body, { article: true })}
 				</div>
-				</div>
+				</div>${gallery}
 			</div>
 		</article>
 	</main>`,
 	});
 	// A personal note shouldn't end on a sales pitch.
-	write(`notes/${n.slug}.html`, html.replace(/\s*<div class="cta">[\s\S]*?<\/div>/, ''));
+	write(`notes/${n.slug}.html`, html.replace(/\s*<div class="cta">[\s\S]*?<\/div>/, '')
+		.replace('<script src="/assets/js/article.js">', gallery ? '<script src="/assets/js/lightbox.js">' : '$&'));
 }
 
 // ---------- homepage and writing list ----------
