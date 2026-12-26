@@ -388,3 +388,56 @@ content:
                 options:
                   format: html
                   media: false
+
+  - name: notes
+    label: Personal notes
+    type: collection
+    path: content/notes
+    format: yaml
+    filename:
+      template: "{primary}.yml"
+      field: create
+    view:
+      primary: title
+      fields: [title, date]
+      default:
+        sort: date
+        order: desc
+    fields:
+      - name: title
+        label: Title
+        type: string
+        required: true
+      - name: summary
+        label: Short description
+        description: Shown under the title on the Notes page.
+        type: text
+      - name: date
+        label: Date
+        type: date
+        required: true
+      - name: hidden
+        label: Unlisted (only people with the link)
+        description: Keeps the note off the Notes page and out of Google. The Notes link appears in the menu once at least one note is not unlisted.
+        type: boolean
+      - name: image
+        label: Link preview image (optional)
+        type: image
+        options:
+          path: images/uploads
+      - name: seo
+        label: Google and link previews
+        type: object
+        fields:
+          - name: title
+            label: Page title
+            type: string
+          - name: description
+            label: Description
+            type: text
+      - name: body
+        label: Note
+        type: rich-text
+        options:
+          format: html
+          media: false

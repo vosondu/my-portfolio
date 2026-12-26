@@ -2,6 +2,7 @@
 //
 //   content/case-studies/*.yml  -> /<slug>            (case study pages)
 //   content/articles/*.yml      -> /writing/<slug>    (articles)
+//   content/notes/*.yml         -> /notes/<slug>      (personal notes)
 //   content/home.yml            -> homepage project grid (order and pairs)
 //   content/writing.yml         -> order of the Writing list
 //
@@ -31,6 +32,7 @@ const esc = (s = '') => String(s).replace(/&/g, '&amp;').replace(/</g, '&lt;').r
 const escAttr = (s = '') => esc(s).replace(/'/g, '&#x27;');
 const url = (p) => encodeURI(p.startsWith('/') ? p : '/' + p);
 const slugOf = (p) => path.basename(String(p), path.extname(String(p)));
+const isoDate = (d) => (d instanceof Date ? d.toISOString().slice(0, 10) : String(d || '').slice(0, 10));
 const fmt = (n) => String(Number(n.toFixed(4)));
 const fill = (tpl, vars) => tpl.replace(/%%(\w+)%%/g, (_, k) => (k in vars ? vars[k] : `%%${k}%%`));
 
@@ -112,6 +114,9 @@ function loadCollection(dir) {
 
 const cases = loadCollection('case-studies');
 const articles = loadCollection('articles');
+const notes = loadCollection('notes');
+// Newest first. The Notes page and its menu link only appear once a note is public.
+const publicNotes = notes.filter((n) => !n.hidden).sort((a, b) => isoDate(b.date).localeCompare(isoDate(a.date)));
 const caseBySlug = new Map(cases.map((c) => [c.slug, c]));
 const articleBySlug = new Map(articles.map((a) => [a.slug, a]));
 const home = loadYaml('content/home.yml');
@@ -350,7 +355,6 @@ async function buildCase(c) {
 
 // ---------- articles ----------
 const MONTHS = ['January', 'February', 'March', 'April', 'May', 'June', 'July', 'August', 'September', 'October', 'November', 'December'];
-const isoDate = (d) => (d instanceof Date ? d.toISOString().slice(0, 10) : String(d || '').slice(0, 10));
 const longDate = (d) => { const [y, m, day] = isoDate(d).split('-').map(Number); return `${day} ${MONTHS[m - 1]} ${y}`; };
 const shortDate = (d) => { const [y, m, day] = isoDate(d).split('-').map(Number); return `${day} ${MONTHS[m - 1].slice(0, 3)} ${y}`; };
 
@@ -441,6 +445,43 @@ ${body}
 	write(`writing/${a.slug}.html`, html);
 }
 
+// ---------- notes ----------
+async function buildNote(n) {
+	const seo = n.seo || {};
+	const headline = seo.title || n.title;
+	const og = n.image ? await ogImage(`note-${n.slug}`, n.image) : null;
+	const back = publicNotes.length ? '<a href="/notes" class="article-back">Notes</a>' : 'Notes';
+	const html = fill(articleTpl, {
+		TITLE: escAttr(`${headline} | Victor Osondu`),
+		OGTITLE: escAttr(headline),
+		DESCRIPTION: escAttr(seo.description || n.summary || ''),
+		URL: `${SITE}/notes/${n.slug}`,
+		ROBOTS: n.hidden ? '\n\t<meta name="robots" content="noindex" />' : '',
+		OGIMAGE: ogTags(og),
+		DATE: isoDate(n.date),
+		TWITTER: og ? 'summary_large_image' : 'summary',
+		JSONLD: '',
+		MAIN: `\t<main>
+		<article>
+			<header class="page-intro article-intro">
+				<p class="muted">${back}</p>
+				<h1 class="white">${esc(n.title)}</h1>
+				<p class="muted"><time datetime="${isoDate(n.date)}">${longDate(n.date)}</time></p>
+			</header>
+			<div class="section">
+				<div class="article-layout">
+				<div class="article-body">
+${richText(n.body, { article: true })}
+				</div>
+				</div>
+			</div>
+		</article>
+	</main>`,
+	});
+	// A personal note shouldn't end on a sales pitch.
+	write(`notes/${n.slug}.html`, html.replace(/\s*<div class="cta">[\s\S]*?<\/div>/, ''));
+}
+
 // ---------- homepage and writing list ----------
 function card(c, first) {
 	const img = c.card && c.card.image ? c.card : (c.hero && c.hero[0]) || {};
@@ -475,18 +516,21 @@ const grid = rows.map((r) => {
 }).join('\n');
 write('index.html', replaceBetween(read('index.html'), 'projects', grid));
 
-const list = writingOrder.map((a) => `<li class="writing-item">
-	<a href="/writing/${a.slug}" class="writing-link">
+const listItems = (items, base) => items.map((a) => `<li class="writing-item">
+	<a href="${base}/${a.slug}" class="writing-link">
 		<time class="writing-date muted" datetime="${isoDate(a.date)}">${shortDate(a.date)}</time>
 		<span class="writing-title white">${esc(a.title)}</span>
 		<span class="writing-desc">${esc(a.summary || '')}</span>
 	</a>
 </li>`).join('\n');
-write('writing.html', replaceBetween(read('writing.html'), 'articles', list));
+write('writing.html', replaceBetween(read('writing.html'), 'articles', listItems(writingOrder, '/writing')));
+if (publicNotes.length) write('notes.html', replaceBetween(read('notes.html'), 'notes', listItems(publicNotes, '/notes')));
+else fs.rmSync(path.join(DIST, 'notes.html'), { force: true });
 
 // ---------- pages ----------
 for (const c of cases) await buildCase(c);
 for (const a of articles) await buildArticle(a);
+for (const n of notes) await buildNote(n);
 
 // ---------- sitemap ----------
 function lastChanged(file) {
@@ -500,6 +544,8 @@ const staticPages = loadYaml('build/static-pages.yml').pages || [];
 const entries = [
 	...staticPages.map((p) => [p.path, isoDate(p.lastmod)]),
 	...homeOrder.map((c) => [`/${c.slug}`, lastChanged(c.file)]),
+	...(publicNotes.length ? [['/notes', isoDate(publicNotes[0].updated || publicNotes[0].date)]] : []),
+	...publicNotes.map((n) => [`/notes/${n.slug}`, isoDate(n.updated || n.date)]),
 	...writingOrder.map((a) => [`/writing/${a.slug}`, isoDate(a.updated || a.date)]),
 ];
 const sitemap = `<?xml version="1.0" encoding="UTF-8"?>
@@ -508,6 +554,20 @@ ${entries.map(([p, d]) => `  <url>\n    <loc>${SITE}${p}</loc>\n    <lastmod>${d
 </urlset>
 `;
 write('sitemap.xml', sitemap);
+
+// ---------- Notes link in the menu and footer ----------
+if (publicNotes.length) (function addNotesLink(dir) {
+	for (const name of fs.readdirSync(dir)) {
+		const full = path.join(dir, name);
+		if (fs.statSync(full).isDirectory()) { addNotesLink(full); continue; }
+		if (!name.endsWith('.html')) continue;
+		const html = fs.readFileSync(full, 'utf8');
+		const out = html
+			.replace(/(\s*)<li><a href="\/writing" data-path="\/writing">Writing<\/a><\/li>/, '$&$1<li><a href="/notes" data-path="/notes">Notes</a></li>')
+			.replace(/(\s*)<a href="\/writing">Writing<\/a>/, '$&$1<a href="/notes">Notes</a>');
+		if (out !== html) fs.writeFileSync(full, out);
+	}
+})(DIST);
 
 // ---------- motion: hide intro text until it's ready to animate ----------
 // A tiny inline script in every page's <head> marks the page before anything
@@ -525,7 +585,7 @@ const MOTION_HEAD = `<script>(function(){try{if(!matchMedia('(prefers-reduced-mo
 })(DIST);
 
 // Copy the generated preview images back next to the default one for local checks.
-console.log(`Built ${cases.length} case studies, ${articles.length} articles.`);
+console.log(`Built ${cases.length} case studies, ${articles.length} articles, ${notes.length} notes.`);
 if (problems.length) {
 	console.warn('\nThings to check:\n- ' + [...new Set(problems)].join('\n- '));
 }
