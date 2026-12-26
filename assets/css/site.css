@@ -2147,11 +2147,13 @@ video:-webkit-full-screen {
 	width: 100%;
 	aspect-ratio: 3 / 4;
 	object-fit: cover;
+	object-position: 50% 20%; /* keeps heads in frame on tall photos */
 }
 
 .note-gallery .is-half {
 	grid-column: span 3;
 	aspect-ratio: 1;
+	object-position: center;
 }
 
 .note-gallery .is-wide {
@@ -2175,5 +2177,6 @@ video:-webkit-full-screen {
 	.note-gallery .is-single:not(.is-wide) {
 		grid-column: 1 / -1;
 		aspect-ratio: 1;
+		object-position: center;
 	}
 }
