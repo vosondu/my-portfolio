@@ -2132,10 +2132,10 @@ video:-webkit-full-screen {
 	background: #000;
 }
 
-/* Photo grid under a personal note */
+/* Photo grid under a personal note. build.mjs sets the size classes. */
 .note-gallery {
 	display: grid;
-	grid-template-columns: repeat(3, minmax(0, 1fr));
+	grid-template-columns: repeat(6, minmax(0, 1fr));
 	gap: 1rem;
 	max-width: 73rem;
 	margin-top: 6rem;
@@ -2143,15 +2143,37 @@ video:-webkit-full-screen {
 
 .note-gallery img {
 	display: block;
+	grid-column: span 2;
 	width: 100%;
 	aspect-ratio: 3 / 4;
 	object-fit: cover;
 }
 
+.note-gallery .is-half {
+	grid-column: span 3;
+	aspect-ratio: 1;
+}
+
+.note-gallery .is-wide {
+	grid-column: 1 / -1;
+	aspect-ratio: auto;
+	height: auto;
+}
+
 @media (max-width: 768px) {
 	.note-gallery {
-		grid-template-columns: repeat(2, minmax(0, 1fr));
 		gap: 0.5rem;
 		margin-top: 4rem;
+	}
+
+	.note-gallery img:not(.is-wide) {
+		grid-column: span 3;
+		aspect-ratio: 3 / 4;
+	}
+
+	.note-gallery .is-last-odd:not(.is-wide),
+	.note-gallery .is-single:not(.is-wide) {
+		grid-column: 1 / -1;
+		aspect-ratio: 1;
 	}
 }

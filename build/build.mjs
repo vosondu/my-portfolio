@@ -448,15 +448,34 @@ ${body}
 // ---------- notes ----------
 // Gallery photos often come straight from a phone, so the published copy is
 // resized and stripped of metadata (including location).
+// Landscape photos take a full row; portraits run three to a row on desktop and two on
+// phones, with the last few widened so no row is left with a gap.
 async function noteGallery(items) {
-	const cells = [];
+	const photos = [];
 	for (const it of items || []) {
 		const f = it && it.image && fileFor(it.image);
 		if (!f) continue;
 		const buf = await sharp(f).rotate().resize(1600, 2000, { fit: 'inside', withoutEnlargement: true }).toBuffer();
 		fs.writeFileSync(path.join(DIST, path.relative(ROOT, f)), buf);
-		cells.push(`<img src="${url(it.image)}" alt="${escAttr(it.alt || '')}" loading="lazy" />`);
+		photos.push({ it, wide: ratioOf(it) > 1.1 });
 	}
+	// Each run of portraits between landscape photos fills its own rows.
+	for (let i = 0; i < photos.length;) {
+		if (photos[i].wide) { photos[i++].cls = 'is-wide'; continue; }
+		let end = i;
+		while (end < photos.length && !photos[end].wide) end++;
+		const n = end - i;
+		const halves = n === 1 ? 0 : n % 3 === 1 ? 4 : n % 3 === 2 ? 2 : 0;
+		for (let k = i; k < end; k++) {
+			const cls = [];
+			if (n === 1) cls.push('is-single');
+			else if (k >= end - halves) cls.push('is-half');
+			if (n > 1 && n % 2 && k === end - 1) cls.push('is-last-odd');
+			photos[k].cls = cls.join(' ');
+		}
+		i = end;
+	}
+	const cells = photos.map(({ it, cls }) => `<img${cls ? ` class="${cls}"` : ''} src="${url(it.image)}" alt="${escAttr(it.alt || '')}" loading="lazy" />`);
 	return cells.length ? `\n\t\t\t\t<div class="note-gallery">\n${cells.join('\n')}\n\t\t\t\t</div>` : '';
 }
 
